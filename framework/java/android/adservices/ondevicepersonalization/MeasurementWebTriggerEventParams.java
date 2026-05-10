@@ -29,6 +29,7 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 // TODO(b/301732670): Add link to documentation describing the format of the ODP-specific
 // attribution data that the server is expected to return.
+
 /**
  * A class that contains Web Trigger Event data sent from the
  * <a href="https://developer.android.com/design-for-safety/privacy-sandbox/guides/attribution">
@@ -47,7 +48,6 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
  * the future roadmap of Privacy Sandbox on Android, please consult the official Privacy Sandbox
  * developer documentation and announcements:
  * <a href="https://privacysandbox.google.com">https://privacysandbox.google.com</a>
- * @hide
  */
 @SystemApi
 @Deprecated

@@ -34,8 +34,6 @@ import com.android.modules.utils.build.SdkLevel;
 
 /**
  * Class holding initialization code for the OnDevicePersonalization module.
- *
- * @hide
  */
 @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
 public class OnDevicePersonalizationFrameworkInitializer {

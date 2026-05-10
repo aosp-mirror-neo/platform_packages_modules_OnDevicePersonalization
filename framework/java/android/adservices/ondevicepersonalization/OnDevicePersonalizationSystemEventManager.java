@@ -46,7 +46,6 @@ import java.util.concurrent.Executor;
  * the future roadmap of Privacy Sandbox on Android, please consult the official Privacy Sandbox
  * developer documentation and announcements:
  * <a href="https://privacysandbox.google.com">https://privacysandbox.google.com</a>
- * @hide
  */
 @SystemApi
 @Deprecated
