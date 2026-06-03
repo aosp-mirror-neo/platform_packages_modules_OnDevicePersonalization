@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 
 import com.android.adservices.ondevicepersonalization.flags.Flags;
@@ -38,12 +39,12 @@ import com.android.internal.annotations.VisibleForTesting;
 public class SurfacePackageToken {
     @NonNull private final String mTokenString;
 
-    /** @hide */
+    @Hide
     public SurfacePackageToken(@NonNull String tokenString) {
         mTokenString = tokenString;
     }
 
-    /** @hide */
+    @Hide
     @VisibleForTesting
     @NonNull
     public String getTokenString() {

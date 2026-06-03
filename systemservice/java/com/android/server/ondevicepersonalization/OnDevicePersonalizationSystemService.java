@@ -17,6 +17,7 @@ package com.android.server.ondevicepersonalization;
 
 import static android.ondevicepersonalization.OnDevicePersonalizationSystemServiceManager.ON_DEVICE_PERSONALIZATION_SYSTEM_SERVICE;
 
+import android.annotation.Hide;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.ondevicepersonalization.IOnDevicePersonalizationSystemService;
@@ -27,9 +28,7 @@ import android.util.Log;
 
 import com.android.server.SystemService;
 
-/**
- * @hide
- */
+@Hide
 public class OnDevicePersonalizationSystemService
         extends IOnDevicePersonalizationSystemService.Stub {
     private static final String TAG = "ondevicepersonalization";
@@ -49,11 +48,11 @@ public class OnDevicePersonalizationSystemService
         }
     }
 
-    /** @hide */
+    @Hide
     public static class Lifecycle extends SystemService {
         private OnDevicePersonalizationSystemService mService;
 
-        /** @hide */
+        @Hide
         public Lifecycle(Context context) {
             super(context);
             if (!isOdpSupported(context)) {
@@ -62,7 +61,7 @@ public class OnDevicePersonalizationSystemService
             mService = new OnDevicePersonalizationSystemService(getContext());
         }
 
-        /** @hide */
+        @Hide
         @Override
         public void onStart() {
             if (mService == null) {

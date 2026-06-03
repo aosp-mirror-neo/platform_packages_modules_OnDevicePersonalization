@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.ComponentName;
@@ -31,8 +32,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
  * with the <a href="https://developer.android.com/design-for-safety/privacy-sandbox/guides/attribution">
  * Measurement API</a> and the web trigger data is intended to be processed by an
  * {@link IsolatedService}.
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genBuilder = false)
 public final class MeasurementWebTriggerEventParamsParcel implements Parcelable {
     /**
@@ -192,7 +193,7 @@ public final class MeasurementWebTriggerEventParamsParcel implements Parcelable 
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ MeasurementWebTriggerEventParamsParcel(@NonNull android.os.Parcel in) {

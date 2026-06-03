@@ -16,15 +16,15 @@
 
 package com.android.odp.module.common;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.content.Context;
 import android.content.pm.PackageManager;
 
 /**
  * Device properties.
- *
- * @hide
  */
+@Hide
 public class DeviceUtils {
     /** Returns true if the device supports FCP. */
     public static boolean isOdpSupported(@NonNull Context context) {

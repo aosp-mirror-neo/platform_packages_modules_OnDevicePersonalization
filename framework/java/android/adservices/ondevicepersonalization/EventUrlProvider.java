@@ -19,6 +19,7 @@ package android.adservices.ondevicepersonalization;
 import android.adservices.ondevicepersonalization.aidl.IDataAccessService;
 import android.adservices.ondevicepersonalization.aidl.IDataAccessServiceCallback;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.WorkerThread;
@@ -57,7 +58,7 @@ public class EventUrlProvider {
 
     @NonNull private final IDataAccessService mDataAccessService;
 
-    /** @hide */
+    @Hide
     public EventUrlProvider(@NonNull IDataAccessService binder) {
         mDataAccessService = Objects.requireNonNull(binder);
     }

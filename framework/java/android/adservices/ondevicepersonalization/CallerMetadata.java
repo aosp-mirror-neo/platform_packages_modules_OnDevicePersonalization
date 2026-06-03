@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.os.Parcelable;
 
@@ -23,9 +24,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Wrapper class for additional information passed to IPC requests.
-*
-* @hide
 */
+@Hide
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public final class CallerMetadata implements Parcelable {
     /** Start time of the operation. */
@@ -102,7 +102,7 @@ public final class CallerMetadata implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ CallerMetadata(@NonNull android.os.Parcel in) {

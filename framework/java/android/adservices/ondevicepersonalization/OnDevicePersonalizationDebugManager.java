@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.adservices.ondevicepersonalization.aidl.IOnDevicePersonalizationDebugService;
+import android.annotation.Hide;
 import android.content.Context;
 import android.os.RemoteException;
 
@@ -28,8 +29,8 @@ import java.util.concurrent.Executors;
 
 /**
  * Provides APIs to support testing.
- * @hide
  */
+@Hide
 public class OnDevicePersonalizationDebugManager {
 
     private static final String INTENT_FILTER_ACTION =

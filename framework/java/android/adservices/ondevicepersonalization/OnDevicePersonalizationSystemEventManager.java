@@ -21,6 +21,7 @@ import static android.adservices.ondevicepersonalization.OnDevicePersonalization
 import android.adservices.ondevicepersonalization.aidl.IOnDevicePersonalizationManagingService;
 import android.annotation.CallbackExecutor;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.RequiresPermission;
 import android.annotation.SystemApi;
@@ -51,7 +52,8 @@ import java.util.concurrent.Executor;
 @Deprecated
 @FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
 public class OnDevicePersonalizationSystemEventManager {
-    /** @hide */
+
+    @Hide
     public static final String ON_DEVICE_PERSONALIZATION_SYSTEM_EVENT_SERVICE =
             "on_device_personalization_system_event_service";
     private static final String INTENT_FILTER_ACTION =
@@ -68,7 +70,7 @@ public class OnDevicePersonalizationSystemEventManager {
     private final AbstractServiceBinder<IOnDevicePersonalizationManagingService> mServiceBinder;
     private final Context mContext;
 
-    /** @hide */
+    @Hide
     public OnDevicePersonalizationSystemEventManager(Context context) {
         this(
                 context,
@@ -82,7 +84,7 @@ public class OnDevicePersonalizationSystemEventManager {
                         IOnDevicePersonalizationManagingService.Stub::asInterface));
     }
 
-    /** @hide */
+    @Hide
     @VisibleForTesting
     public OnDevicePersonalizationSystemEventManager(
             Context context,

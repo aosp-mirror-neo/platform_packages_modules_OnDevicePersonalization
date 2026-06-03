@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.os.Parcelable;
@@ -26,7 +27,7 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/** @hide */
+@Hide
 @DataClass(genAidl = false, genBuilder = true, genEqualsHashCode = true)
 public final class ModelId implements Parcelable {
 
@@ -142,7 +143,7 @@ public final class ModelId implements Parcelable {
         return 0;
     }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ ModelId(@NonNull android.os.Parcel in) {

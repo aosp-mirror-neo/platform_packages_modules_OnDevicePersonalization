@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
 import android.os.Parcelable;
@@ -25,9 +26,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Parcelable version of {@link InferenceInput}.
- *
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genBuilder = false)
 public class InferenceInputParcel implements Parcelable {
     /**
@@ -68,7 +68,7 @@ public class InferenceInputParcel implements Parcelable {
      */
     @NonNull private InferenceOutputParcel mExpectedOutputStructure;
 
-    /** @hide */
+    @Hide
     public InferenceInputParcel(@NonNull InferenceInput value) {
         this(
                 new ModelId.Builder()
@@ -221,7 +221,7 @@ public class InferenceInputParcel implements Parcelable {
         return 0;
     }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     protected InferenceInputParcel(@NonNull android.os.Parcel in) {

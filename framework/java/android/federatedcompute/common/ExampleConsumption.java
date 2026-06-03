@@ -16,6 +16,7 @@
 
 package android.federatedcompute.common;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.Parcelable;
@@ -27,9 +28,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 /**
  * A container for information regarding an example store access, including the task name, the
  * selection criteria and the number of examples which has been used.
- *
- * @hide
  */
+@Hide
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public class ExampleConsumption implements Parcelable {
     @NonNull private String mTaskId;
@@ -154,7 +154,7 @@ public class ExampleConsumption implements Parcelable {
         return 0;
     }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     protected ExampleConsumption(@NonNull android.os.Parcel in) {

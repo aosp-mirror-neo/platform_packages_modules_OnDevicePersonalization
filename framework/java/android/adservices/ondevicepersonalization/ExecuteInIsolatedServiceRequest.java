@@ -19,6 +19,7 @@ package android.adservices.ondevicepersonalization;
 import static android.adservices.ondevicepersonalization.ExecuteInIsolatedServiceResponse.DEFAULT_BEST_VALUE;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
@@ -98,7 +99,7 @@ public class ExecuteInIsolatedServiceRequest {
          */
         public static final int OUTPUT_TYPE_BEST_VALUE = 1;
 
-        /** @hide */
+        @Hide
         @IntDef(
                 prefix = "OUTPUT_TYPE_",
                 value = {OUTPUT_TYPE_NULL, OUTPUT_TYPE_BEST_VALUE})

@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.os.Parcelable;
 
@@ -112,7 +113,7 @@ public final class AppInfo implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ AppInfo(@NonNull android.os.Parcel in) {
@@ -145,8 +146,8 @@ public final class AppInfo implements Parcelable {
 
     /**
      * A builder for {@link AppInfo}
-     * @hide
      */
+    @Hide
     @SuppressWarnings("WeakerAccess")
     @DataClass.Generated.Member
     public static final class Builder {

@@ -16,6 +16,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.Nullable;
 
@@ -80,7 +81,7 @@ public class ExecuteInIsolatedServiceResponse {
         mBestValue = bestValue;
     }
 
-    /** @hide */
+    @Hide
     public ExecuteInIsolatedServiceResponse(@Nullable SurfacePackageToken surfacePackageToken) {
         mSurfacePackageToken = surfacePackageToken;
     }

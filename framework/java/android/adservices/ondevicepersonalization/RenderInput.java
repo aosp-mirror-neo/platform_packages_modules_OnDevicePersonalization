@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 
@@ -48,7 +49,7 @@ public final class RenderInput {
      */
     @Nullable RenderingConfig mRenderingConfig = null;
 
-    /** @hide */
+    @Hide
     public RenderInput(@NonNull RenderInputParcel parcel) {
         this(parcel.getWidth(), parcel.getHeight(), parcel.getRenderingConfig());
     }

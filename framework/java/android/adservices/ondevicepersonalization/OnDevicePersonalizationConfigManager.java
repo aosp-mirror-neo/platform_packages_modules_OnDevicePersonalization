@@ -20,6 +20,7 @@ import static android.adservices.ondevicepersonalization.OnDevicePersonalization
 
 import android.annotation.CallbackExecutor;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.RequiresPermission;
 import android.annotation.SystemApi;
@@ -45,11 +46,12 @@ import java.util.concurrent.Executor;
 @Deprecated
 @FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
 public class OnDevicePersonalizationConfigManager {
-    /** @hide */
+
+    @Hide
     public static final String ON_DEVICE_PERSONALIZATION_CONFIG_SERVICE =
             "on_device_personalization_config_service";
 
-    /** @hide */
+    @Hide
     public OnDevicePersonalizationConfigManager(@NonNull Context context) {}
 
     /**

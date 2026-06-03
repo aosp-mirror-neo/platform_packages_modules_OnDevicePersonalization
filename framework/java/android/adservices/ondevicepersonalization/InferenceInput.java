@@ -20,6 +20,7 @@ import static com.android.ondevicepersonalization.internal.util.ByteArrayUtil.de
 import static com.android.ondevicepersonalization.internal.util.ByteArrayUtil.serializeObject;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
@@ -64,9 +65,8 @@ public final class InferenceInput {
      * }</pre>
      *
      * <p>For Executorch model, this field is a serialized EValue array.
-     *
-     * @hide
      */
+    @Hide
     @NonNull private byte[] mData;
 
     /**
@@ -113,9 +113,8 @@ public final class InferenceInput {
 
         /**
          * The delegate to run model inference.
-         *
-         * @hide
          */
+        @Hide
         @IntDef(
                 prefix = "DELEGATE_",
                 value = {DELEGATE_CPU})
@@ -136,9 +135,8 @@ public final class InferenceInput {
 
         /**
          * The type of the model.
-         *
-         * @hide
          */
+        @Hide
         @IntDef(
                 prefix = "MODEL_TYPE",
                 value = {MODEL_TYPE_TENSORFLOW_LITE, MODEL_TYPE_EXECUTORCH})
@@ -171,8 +169,8 @@ public final class InferenceInput {
          * @param recommendedNumThreads The number of threads used for intraop parallelism on CPU,
          *     must be positive number. Adopters can set this field based on model architecture. The
          *     actual thread number depends on system resources and other constraints.
-         * @hide
          */
+        @Hide
         public Params(
                 @NonNull KeyValueStore keyValueStore,
                 @NonNull String modelKey,
@@ -663,13 +661,13 @@ public final class InferenceInput {
             return this;
         }
 
-        /** @hide */
+        @Hide
         private void validateInputData() {
             Preconditions.checkArgument(
                     mData.length > 0, "Input data should not be empty for InferenceInput.");
         }
 
-        /** @hide */
+        @Hide
         private void validateOutputStructure() {
             // ExecuTorch model doesn't require set output structure.
             if (mParams.getModelType() != Params.MODEL_TYPE_TENSORFLOW_LITE) {

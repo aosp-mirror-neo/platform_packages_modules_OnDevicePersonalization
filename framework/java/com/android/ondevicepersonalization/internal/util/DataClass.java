@@ -23,6 +23,7 @@ import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.Nullable;
 import android.annotation.StringDef;
@@ -36,9 +37,8 @@ import java.lang.annotation.Target;
 
 /**
  * {@code com.android.internal.util.DataClass} replacement for OnDevicePersonalization module.
- *
- * @hide
  */
+@Hide
 @Retention(RetentionPolicy.SOURCE)
 @Target(ElementType.TYPE)
 public @interface DataClass {
@@ -55,9 +55,8 @@ public @interface DataClass {
      * Alternatively, for one-off customizations you can declare methods like:
      * {@code void parcelFieldName(Parcel dest, int flags)}
      * {@code static FieldType unparcelFieldName(Parcel in)}
-     *
-     * @hide
      */
+    @Hide
     boolean genParcelable() default false;
 
     /**
@@ -79,8 +78,8 @@ public @interface DataClass {
 
     /**
      * {@link #genGetters} hidden
-     * @hide
      */
+    @Hide
     boolean genHiddenGetters() default false;
 
     /**
@@ -90,8 +89,8 @@ public @interface DataClass {
 
     /**
      * {@link #genSetters} hidden
-     * @hide
      */
+    @Hide
     boolean genHiddenSetters() default false;
 
     /**
@@ -111,8 +110,8 @@ public @interface DataClass {
 
     /**
      * {@link #genConstructor} hidden
-     * @hide
      */
+    @Hide
     boolean genHiddenConstructor() default false;
 
     /**
@@ -125,8 +124,8 @@ public @interface DataClass {
 
     /**
      * {@link #genBuilder} hidden
-     * @hide
      */
+    @Hide
     boolean genHiddenBuilder() default false;
 
     /**
@@ -164,8 +163,8 @@ public @interface DataClass {
 
     /**
      * {@link #genCopyConstructor} hidden
-     * @hide
      */
+    @Hide
     boolean genHiddenCopyConstructor() default false;
 
     /**
@@ -191,8 +190,8 @@ public @interface DataClass {
 
     /**
      * {@link #genConstDefs} hidden
-     * @hide
      */
+    @Hide
     boolean genHiddenConstDefs() default false;
 
 

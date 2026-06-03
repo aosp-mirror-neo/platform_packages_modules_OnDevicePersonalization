@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 
 import com.android.adservices.ondevicepersonalization.flags.Flags;
@@ -78,7 +79,7 @@ public final class TrainingInterval {
     //   Settings > Editor > Code Style > Formatter Control
     // @formatter:off
 
-    /** @hide */
+    @Hide
     @android.annotation.IntDef(
             prefix = "SCHEDULING_MODE_",
             value = {SCHEDULING_MODE_ONE_TIME, SCHEDULING_MODE_RECURRENT})
@@ -86,7 +87,7 @@ public final class TrainingInterval {
     @DataClass.Generated.Member
     public @interface SchedulingMode {}
 
-    /** @hide */
+    @Hide
     @DataClass.Generated.Member
     public static String schedulingModeToString(@SchedulingMode int value) {
         switch (value) {

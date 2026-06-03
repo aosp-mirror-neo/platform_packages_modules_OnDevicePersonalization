@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.Parcelable;
@@ -26,8 +27,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Parcelable version of {@link EventInput}.
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genHiddenBuilder = true)
 public final class EventInputParcel implements Parcelable {
     /**
@@ -106,7 +107,7 @@ public final class EventInputParcel implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ EventInputParcel(@NonNull android.os.Parcel in) {
@@ -141,8 +142,8 @@ public final class EventInputParcel implements Parcelable {
 
     /**
      * A builder for {@link EventInputParcel}
-     * @hide
      */
+    @Hide
     @SuppressWarnings("WeakerAccess")
     @DataClass.Generated.Member
     public static final class Builder {

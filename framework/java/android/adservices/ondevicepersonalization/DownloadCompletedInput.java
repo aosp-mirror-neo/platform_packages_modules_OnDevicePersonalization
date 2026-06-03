@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 
@@ -79,10 +80,11 @@ public final class DownloadCompletedInput {
     }
 
     // TODO(b/353356413): Remove builder after it is not used in CTS.
+
     /**
      * A builder for {@link DownloadCompletedInput}
-     * @hide
      */
+    @Hide
     public static final class Builder {
         private @NonNull KeyValueStore mDownloadedContents;
 

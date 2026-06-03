@@ -17,6 +17,7 @@
 package android.federatedcompute;
 
 import android.annotation.CallbackExecutor;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.content.ComponentName;
 import android.content.Context;
@@ -35,17 +36,16 @@ import java.util.concurrent.Executor;
 
 /**
  * FederatedCompute Manager.
- *
- * @hide
  */
+@Hide
 public final class FederatedComputeManager {
+
     /**
      * Constant that represents the service name for {@link FederatedComputeManager} to be used in
      * {@link android.ondevicepersonalization.OnDevicePersonalizationFrameworkInitializer
      * #registerServiceWrappers}
-     *
-     * @hide
      */
+    @Hide
     public static final String FEDERATED_COMPUTE_SERVICE = "federated_compute_service";
 
     private static final String TAG = FederatedComputeManager.class.getSimpleName();
@@ -72,7 +72,8 @@ public final class FederatedComputeManager {
                                 ALT_FEDERATED_COMPUTATION_SERVICE_PACKAGE),
                         IFederatedComputeService.Stub::asInterface);
     }
-    /** @hide */
+
+    @Hide
     @VisibleForTesting
     public FederatedComputeManager(
             Context context,
@@ -83,9 +84,8 @@ public final class FederatedComputeManager {
 
     /**
      * Schedule FederatedCompute task.
-     *
-     * @hide
      */
+    @Hide
     public void schedule(
             @NonNull ScheduleFederatedComputeRequest request,
             @NonNull @CallbackExecutor Executor executor,
@@ -109,9 +109,8 @@ public final class FederatedComputeManager {
 
     /**
      * Cancel FederatedCompute task.
-     *
-     * @hide
      */
+    @Hide
     public void cancel(
             @NonNull ComponentName ownerComponent,
             @NonNull String populationName,
@@ -136,9 +135,8 @@ public final class FederatedComputeManager {
 
     /**
      * Check feature availability.
-     *
-     * @hide
      */
+    @Hide
     public void isFeatureEnabled(
             @NonNull String featureName,
             @NonNull @CallbackExecutor Executor executor,

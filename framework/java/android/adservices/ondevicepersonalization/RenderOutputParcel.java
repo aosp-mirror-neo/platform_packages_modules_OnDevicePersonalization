@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.Parcelable;
@@ -26,8 +27,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Parcelable version of {@link RenderOutput}.
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genBuilder = false)
 public final class RenderOutputParcel implements Parcelable {
     /**
@@ -50,7 +51,7 @@ public final class RenderOutputParcel implements Parcelable {
      */
     @NonNull private PersistableBundle mTemplateParams = PersistableBundle.EMPTY;
 
-    /** @hide */
+    @Hide
     public RenderOutputParcel(@NonNull RenderOutput value) {
         this(value.getContent(), value.getTemplateId(), value.getTemplateParams());
     }
@@ -147,7 +148,7 @@ public final class RenderOutputParcel implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ RenderOutputParcel(@NonNull android.os.Parcel in) {

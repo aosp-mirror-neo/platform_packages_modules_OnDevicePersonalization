@@ -16,11 +16,12 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
+
 /**
  * Constants used internally in the OnDevicePersonalization Module and not used in public APIs.
- *
- * @hide
  */
+@Hide
 public class Constants {
     // Status codes used within the ODP service or returned from service to manager classes.
     // These will be mapped to existing platform exceptions or subclasses of

@@ -16,13 +16,13 @@
 
 package com.android.ondevicepersonalization.internal.util;
 
+import android.annotation.Hide;
 import android.annotation.Nullable;
 
 /**
  * TextUtils for OnDevicePersonalization module.
- *
- * @hide
  */
+@Hide
 public final class TextUtils {
     private TextUtils()   {
         throw new UnsupportedOperationException();

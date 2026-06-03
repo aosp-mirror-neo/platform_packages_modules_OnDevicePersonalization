@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.Nullable;
 import android.os.IBinder;
 import android.os.Parcelable;
@@ -24,9 +25,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * The input sent to the {@link IsolatedService}.
- *
- * @hide
  */
+@Hide
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public class DownloadInputParcel implements Parcelable {
     /** DataAccessService binder for downloaded content */
@@ -107,7 +107,7 @@ public class DownloadInputParcel implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     protected DownloadInputParcel(@android.annotation.NonNull android.os.Parcel in) {

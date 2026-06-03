@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.Parcelable;
@@ -24,8 +25,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Parcelable version of {@link EventOutput}.
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genBuilder = false)
 public final class EventOutputParcel implements Parcelable {
     /**
@@ -35,7 +36,7 @@ public final class EventOutputParcel implements Parcelable {
      */
     @Nullable EventLogRecord mEventLogRecord = null;
 
-    /** @hide */
+    @Hide
     public EventOutputParcel(@NonNull EventOutput value) {
         this(value.getEventLogRecord());
     }
@@ -97,7 +98,7 @@ public final class EventOutputParcel implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ EventOutputParcel(@android.annotation.NonNull android.os.Parcel in) {

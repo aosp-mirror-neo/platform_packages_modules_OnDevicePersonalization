@@ -16,6 +16,7 @@
 
 package com.android.odp.module.common.encryption;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 
 import com.android.ondevicepersonalization.internal.util.AnnotationValidations;
@@ -201,9 +202,8 @@ public class OdpEncryptionKey implements Serializable {
 
     /**
      * A builder for {@link OdpEncryptionKey}
-     *
-     * @hide
      */
+    @Hide
     @SuppressWarnings("WeakerAccess")
     @DataClass.Generated.Member
     public static class Builder {

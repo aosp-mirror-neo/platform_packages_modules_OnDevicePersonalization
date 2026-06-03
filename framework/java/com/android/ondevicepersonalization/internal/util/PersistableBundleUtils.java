@@ -16,13 +16,14 @@
 
 package com.android.ondevicepersonalization.internal.util;
 
+import android.annotation.Hide;
 import android.os.PersistableBundle;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
-/** @hide */
+@Hide
 public class PersistableBundleUtils {
     /** Serialize a PersistableBundle to a String. */
     public static byte[] toByteArray(PersistableBundle input) throws IOException {

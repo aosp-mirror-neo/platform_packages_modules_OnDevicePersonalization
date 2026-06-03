@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.Nullable;
 import android.content.ContentValues;
@@ -26,9 +27,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Input data to create example from. Represents a single joined log record.
- *
- * @hide
  */
+@Hide
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public class JoinedLogRecord implements Parcelable {
     /** Time of the request in milliseconds */
@@ -182,7 +182,7 @@ public class JoinedLogRecord implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     protected JoinedLogRecord(@android.annotation.NonNull android.os.Parcel in) {
@@ -225,8 +225,8 @@ public class JoinedLogRecord implements Parcelable {
 
     /**
      * A builder for {@link JoinedLogRecord}
-     * @hide
      */
+    @Hide
     @SuppressWarnings("WeakerAccess")
     @DataClass.Generated.Member
     public static class Builder {

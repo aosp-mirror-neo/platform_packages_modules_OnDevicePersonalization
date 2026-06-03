@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.Nullable;
 
@@ -89,7 +90,7 @@ public class OnDevicePersonalizationException extends Exception {
      */
     public static final int ERROR_INFERENCE_FAILED = 9;
 
-    /** @hide */
+    @Hide
     private static final Set<Integer> VALID_ERROR_CODE =
             Set.of(
                     ERROR_ISOLATED_SERVICE_FAILED,
@@ -102,7 +103,7 @@ public class OnDevicePersonalizationException extends Exception {
                     ERROR_INFERENCE_MODEL_NOT_FOUND,
                     ERROR_INFERENCE_FAILED);
 
-    /** @hide */
+    @Hide
     @IntDef(
             prefix = "ERROR_",
             value = {
@@ -149,8 +150,9 @@ public class OnDevicePersonalizationException extends Exception {
     }
 
     /**
-     * @hide Only used by internal error code validation.
+     * Only used by internal error code validation.
      */
+    @Hide
     public static boolean isValidErrorCode(int errorCode) {
         return VALID_ERROR_CODE.contains(errorCode);
     }

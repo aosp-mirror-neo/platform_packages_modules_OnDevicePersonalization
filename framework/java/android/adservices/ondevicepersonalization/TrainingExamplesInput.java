@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 
@@ -61,7 +62,7 @@ public final class TrainingExamplesInput {
     /** The data collection name to use to create training examples. */
     @Nullable private final String mCollectionName;
 
-    /** @hide */
+    @Hide
     TrainingExamplesInput(@NonNull TrainingExamplesInputParcel parcel) {
         this(
                 parcel.getPopulationName(),

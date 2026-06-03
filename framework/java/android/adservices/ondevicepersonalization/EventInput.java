@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.PersistableBundle;
@@ -52,7 +53,7 @@ public final class EventInput {
      */
     @NonNull private PersistableBundle mParameters = PersistableBundle.EMPTY;
 
-    /** @hide */
+    @Hide
     public EventInput(@NonNull EventInputParcel parcel) {
         this(parcel.getRequestLogRecord(), parcel.getParameters());
     }

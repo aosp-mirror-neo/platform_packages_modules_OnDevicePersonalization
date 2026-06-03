@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -70,8 +71,8 @@ public final class EventLogRecord implements Parcelable {
 
     /**
      * Time of the event in milliseconds.
-     * @hide
      */
+    @Hide
     private long mTimeMillis = 0;
 
     /**
@@ -102,9 +103,8 @@ public final class EventLogRecord implements Parcelable {
     }
 
     abstract static class BaseBuilder {
-        /**
-         * @hide
-         */
+
+        @Hide
         public abstract Builder setTimeMillis(long value);
     }
 
@@ -169,9 +169,8 @@ public final class EventLogRecord implements Parcelable {
 
     /**
      * Time of the event in milliseconds.
-     *
-     * @hide
      */
+    @Hide
     @DataClass.Generated.Member
     public long getTimeMillis() {
         return mTimeMillis;
@@ -256,7 +255,7 @@ public final class EventLogRecord implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ EventLogRecord(@NonNull android.os.Parcel in) {
@@ -356,9 +355,8 @@ public final class EventLogRecord implements Parcelable {
 
         /**
          * Time of the event in milliseconds.
-         *
-         * @hide
          */
+        @Hide
         @DataClass.Generated.Member
         @Override
         public @NonNull Builder setTimeMillis(long value) {

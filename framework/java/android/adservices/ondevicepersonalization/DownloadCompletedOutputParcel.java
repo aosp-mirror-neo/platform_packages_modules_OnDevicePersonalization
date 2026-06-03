@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.os.Parcelable;
 
@@ -27,8 +28,8 @@ import java.util.List;
 
 /**
  * Parcelable version of {@link DownloadCompletedOutput}.
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genBuilder =  false)
 public final class DownloadCompletedOutputParcel implements Parcelable {
     /**
@@ -37,7 +38,7 @@ public final class DownloadCompletedOutputParcel implements Parcelable {
      */
     @NonNull private List<String> mRetainedKeys = Collections.emptyList();
 
-    /** @hide */
+    @Hide
     public DownloadCompletedOutputParcel(@NonNull DownloadCompletedOutput value) {
         this(value.getRetainedKeys());
     }
@@ -96,7 +97,7 @@ public final class DownloadCompletedOutputParcel implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ DownloadCompletedOutputParcel(@NonNull android.os.Parcel in) {

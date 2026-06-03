@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 
 import com.android.adservices.ondevicepersonalization.flags.Flags;
@@ -51,8 +52,8 @@ public class OnDevicePersonalizationPermissions {
 
     /**
      * The permission required to connect to the ODP system server component.
-     * @hide
      */
+    @Hide
     public static final String ACCESS_SYSTEM_SERVER_SERVICE =
             "android.permission.ondevicepersonalization.ACCESS_SYSTEM_SERVER_SERVICE";
 }

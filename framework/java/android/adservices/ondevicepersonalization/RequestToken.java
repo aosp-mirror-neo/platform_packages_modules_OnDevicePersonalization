@@ -20,6 +20,7 @@ import android.adservices.ondevicepersonalization.aidl.IDataAccessService;
 import android.adservices.ondevicepersonalization.aidl.IFederatedComputeService;
 import android.adservices.ondevicepersonalization.aidl.IIsolatedModelService;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.SystemClock;
@@ -55,7 +56,7 @@ public class RequestToken {
 
     private final long mStartTimeMillis;
 
-    /** @hide */
+    @Hide
     RequestToken(
             @NonNull IDataAccessService binder,
             @Nullable IFederatedComputeService fcServiceBinder,
@@ -68,31 +69,31 @@ public class RequestToken {
         mStartTimeMillis = SystemClock.elapsedRealtime();
     }
 
-    /** @hide */
+    @Hide
     @NonNull
     IDataAccessService getDataAccessService() {
         return mDataAccessService;
     }
 
-    /** @hide */
+    @Hide
     @Nullable
     IFederatedComputeService getFederatedComputeService() {
         return mFcService;
     }
 
-    /** @hide */
+    @Hide
     @Nullable
     IIsolatedModelService getModelService() {
         return mModelService;
     }
 
-    /** @hide */
+    @Hide
     @Nullable
     UserData getUserData() {
         return mUserData;
     }
 
-    /** @hide */
+    @Hide
     long getStartTimeMillis() {
         return mStartTimeMillis;
     }

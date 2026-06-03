@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.content.ContentValues;
 import android.os.Parcelable;
@@ -57,14 +58,14 @@ public final class RequestLogRecord implements Parcelable {
 
     /**
      * Internal id for the RequestLogRecord.
-     * @hide
      */
+    @Hide
     private long mRequestId = 0;
 
     /**
      * Time of the request in milliseconds
-     * @hide
      */
+    @Hide
     private long mTimeMillis = 0;
 
     /**
@@ -75,9 +76,8 @@ public final class RequestLogRecord implements Parcelable {
     }
 
     abstract static class BaseBuilder {
-        /**
-         * @hide
-         */
+
+        @Hide
         public abstract Builder setTimeMillis(long value);
     }
 
@@ -120,9 +120,8 @@ public final class RequestLogRecord implements Parcelable {
 
     /**
      * Internal id for the RequestLogRecord.
-     *
-     * @hide
      */
+    @Hide
     @DataClass.Generated.Member
     public long getRequestId() {
         return mRequestId;
@@ -130,9 +129,8 @@ public final class RequestLogRecord implements Parcelable {
 
     /**
      * Time of the request in milliseconds
-     *
-     * @hide
      */
+    @Hide
     @DataClass.Generated.Member
     public long getTimeMillis() {
         return mTimeMillis;
@@ -184,7 +182,7 @@ public final class RequestLogRecord implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ RequestLogRecord(@NonNull android.os.Parcel in) {
@@ -265,9 +263,8 @@ public final class RequestLogRecord implements Parcelable {
 
         /**
          * Internal id for the RequestLogRecord.
-         *
-         * @hide
          */
+        @Hide
         @DataClass.Generated.Member
         public @NonNull Builder setRequestId(long value) {
             checkNotUsed();
@@ -278,9 +275,8 @@ public final class RequestLogRecord implements Parcelable {
 
         /**
          * Time of the request in milliseconds
-         *
-         * @hide
          */
+        @Hide
         @DataClass.Generated.Member
         @Override
         public @NonNull Builder setTimeMillis(long value) {

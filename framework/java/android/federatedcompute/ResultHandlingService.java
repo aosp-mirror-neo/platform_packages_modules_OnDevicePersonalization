@@ -18,6 +18,7 @@ package android.federatedcompute;
 
 import static android.federatedcompute.common.ClientConstants.STATUS_SUCCESS;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.app.Service;
 import android.content.Intent;
@@ -47,9 +48,8 @@ import java.util.function.Consumer;
  *   </service>
  * </application>
  * }</pre>
- *
- * @hide
  */
+@Hide
 public abstract class ResultHandlingService extends Service {
     private static final String TAG = "ResultHandlingService";
     private IBinder mIBinder;

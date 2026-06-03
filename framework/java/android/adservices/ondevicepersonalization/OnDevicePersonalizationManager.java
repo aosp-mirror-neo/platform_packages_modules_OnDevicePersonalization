@@ -22,6 +22,7 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
 import android.adservices.ondevicepersonalization.aidl.IOnDevicePersonalizationManagingService;
 import android.annotation.CallbackExecutor;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -66,7 +67,8 @@ import java.util.concurrent.Executor;
 @Deprecated
 @FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
 public class OnDevicePersonalizationManager {
-    /** @hide */
+
+    @Hide
     public static final String ON_DEVICE_PERSONALIZATION_SERVICE =
             "on_device_personalization_service";
 
@@ -97,7 +99,7 @@ public class OnDevicePersonalizationManager {
     private static final String TAG = OnDevicePersonalizationManager.class.getSimpleName();
     private static final LoggerFactory.Logger sLogger = LoggerFactory.getLogger();
 
-    /** @hide */
+    @Hide
     @Retention(SOURCE)
     @IntDef({FEATURE_ENABLED, FEATURE_DISABLED, FEATURE_UNSUPPORTED})
     public @interface FeatureStatus {}
@@ -131,7 +133,7 @@ public class OnDevicePersonalizationManager {
         @Nullable private final SurfacePackageToken mSurfacePackageToken;
         @Nullable private final byte[] mOutputData;
 
-        /** @hide */
+        @Hide
         ExecuteResult(
                 @Nullable SurfacePackageToken surfacePackageToken,
                 @Nullable byte[] outputData) {
@@ -160,7 +162,7 @@ public class OnDevicePersonalizationManager {
         }
     }
 
-    /** @hide */
+    @Hide
     public OnDevicePersonalizationManager(Context context) {
         this(
                 context,
@@ -174,7 +176,7 @@ public class OnDevicePersonalizationManager {
                         IOnDevicePersonalizationManagingService.Stub::asInterface));
     }
 
-    /** @hide */
+    @Hide
     @VisibleForTesting
     public OnDevicePersonalizationManager(
             Context context,

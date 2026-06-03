@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.PersistableBundle;
@@ -45,7 +46,7 @@ public final class ExecuteInput {
     @Nullable private ByteArrayParceledSlice mSerializedAppParams;
     @NonNull private volatile PersistableBundle mAppParams = null;
 
-    /** @hide */
+    @Hide
     public ExecuteInput(@NonNull ExecuteInputParcel parcel) {
         mAppPackageName = Objects.requireNonNull(parcel.getAppPackageName());
         mSerializedAppParams = parcel.getSerializedAppParams();

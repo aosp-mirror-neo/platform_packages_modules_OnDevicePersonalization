@@ -21,6 +21,7 @@ import android.adservices.ondevicepersonalization.aidl.IFederatedComputeCallback
 import android.adservices.ondevicepersonalization.aidl.IFederatedComputeService;
 import android.annotation.CallbackExecutor;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.WorkerThread;
 import android.federatedcompute.common.TrainingOptions;
@@ -56,7 +57,7 @@ public class FederatedComputeScheduler {
     private final IFederatedComputeService mFcService;
     private final IDataAccessService mDataAccessService;
 
-    /** @hide */
+    @Hide
     public FederatedComputeScheduler(
             IFederatedComputeService binder, IDataAccessService dataService) {
         mFcService = binder;

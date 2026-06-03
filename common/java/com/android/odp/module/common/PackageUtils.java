@@ -23,6 +23,7 @@ import static android.federatedcompute.common.ClientConstants.ODP_AOSP_BUILT_APE
 import static android.federatedcompute.common.ClientConstants.ODP_APEX_KEYWORD;
 import static android.federatedcompute.common.ClientConstants.ODP_MAINLINE_SIGNED_APEX_NAME;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.Context;
@@ -40,9 +41,8 @@ import java.util.List;
 
 /**
  * PackageUtils for OnDevicePersonalization module.
- *
- * @hide
  */
+@Hide
 public class PackageUtils {
     private PackageUtils() {
     }

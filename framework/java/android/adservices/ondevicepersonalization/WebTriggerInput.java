@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.Uri;
 
@@ -51,7 +52,7 @@ public final class WebTriggerInput {
      */
     @NonNull private byte[] mData;
 
-    /** @hide */
+    @Hide
     public WebTriggerInput(@NonNull WebTriggerInputParcel parcel) {
         this(parcel.getDestinationUrl(), parcel.getAppPackageName(), parcel.getData());
     }

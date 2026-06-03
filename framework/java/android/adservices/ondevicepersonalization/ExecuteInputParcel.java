@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.Parcelable;
@@ -26,8 +27,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Parcelable version of {@link ExecuteInput}.
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genHiddenBuilder = true)
 public final class ExecuteInputParcel implements Parcelable {
     /**
@@ -37,8 +38,8 @@ public final class ExecuteInputParcel implements Parcelable {
 
     /**
      * Serialized app params.
-     * @hide
      */
+    @Hide
     @Nullable ByteArrayParceledSlice mSerializedAppParams = null;
 
 
@@ -78,9 +79,8 @@ public final class ExecuteInputParcel implements Parcelable {
 
     /**
      * Serialized app params.
-     *
-     * @hide
      */
+    @Hide
     @DataClass.Generated.Member
     public @Nullable ByteArrayParceledSlice getSerializedAppParams() {
         return mSerializedAppParams;
@@ -103,7 +103,7 @@ public final class ExecuteInputParcel implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ ExecuteInputParcel(@NonNull android.os.Parcel in) {
@@ -138,8 +138,8 @@ public final class ExecuteInputParcel implements Parcelable {
 
     /**
      * A builder for {@link ExecuteInputParcel}
-     * @hide
      */
+    @Hide
     @SuppressWarnings("WeakerAccess")
     @DataClass.Generated.Member
     public static final class Builder {
@@ -165,9 +165,8 @@ public final class ExecuteInputParcel implements Parcelable {
 
         /**
          * Serialized app params.
-         *
-         * @hide
          */
+        @Hide
         @DataClass.Generated.Member
         public @NonNull Builder setSerializedAppParams(@NonNull ByteArrayParceledSlice value) {
             checkNotUsed();

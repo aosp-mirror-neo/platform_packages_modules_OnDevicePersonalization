@@ -21,6 +21,7 @@ import static android.content.res.Configuration.ORIENTATION_PORTRAIT;
 import static android.content.res.Configuration.ORIENTATION_UNDEFINED;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
@@ -55,14 +56,14 @@ import java.util.Map;
 @FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
 @DataClass(genHiddenBuilder = true, genEqualsHashCode = true, genConstDefs = false)
 public final class UserData implements Parcelable {
+
     /**
      * The device timezone +/- offset from UTC.
-     *
-     * @hide
      */
+    @Hide
     int mTimezoneUtcOffsetMins = 0;
 
-    /** @hide **/
+    @Hide
     @IntDef(prefix = {"ORIENTATION_"}, value = {
             ORIENTATION_UNDEFINED,
             ORIENTATION_PORTRAIT,
@@ -88,7 +89,7 @@ public final class UserData implements Parcelable {
     /** The Service Provider Name (SPN) returned by {@link TelephonyManager#getSimOperatorName()} */
     @NonNull String mCarrier = "";
 
-    /** @hide **/
+    @Hide
     @IntDef({
             TelephonyManager.NETWORK_TYPE_UNKNOWN,
             TelephonyManager.NETWORK_TYPE_GPRS,
@@ -202,9 +203,8 @@ public final class UserData implements Parcelable {
 
     /**
      * The device timezone +/- offset from UTC.
-     *
-     * @hide
      */
+    @Hide
     @DataClass.Generated.Member
     public int getTimezoneUtcOffsetMins() {
         return mTimezoneUtcOffsetMins;
@@ -340,7 +340,7 @@ public final class UserData implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ UserData(@NonNull android.os.Parcel in) {
@@ -401,7 +401,6 @@ public final class UserData implements Parcelable {
 
     /**
      * A builder for {@link UserData}
-     * @hide
      *
      *  @deprecated The ODP APIs are deprecated and will not be supported in future Android
      *  releases. There is no direct replacement API available. Developers currently integrated with
@@ -410,6 +409,7 @@ public final class UserData implements Parcelable {
      *  official Privacy Sandbox developer documentation and announcements:
      *  <a href="https://privacysandbox.google.com">https://privacysandbox.google.com</a>
      */
+    @Hide
     @SuppressWarnings("WeakerAccess")
     @Deprecated
     @FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
@@ -432,9 +432,8 @@ public final class UserData implements Parcelable {
 
         /**
          * The device timezone +/- offset from UTC.
-         *
-         * @hide
          */
+        @Hide
         @DataClass.Generated.Member
         public @NonNull Builder setTimezoneUtcOffsetMins(int value) {
             checkNotUsed();

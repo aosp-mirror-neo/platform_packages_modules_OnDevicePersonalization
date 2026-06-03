@@ -16,6 +16,7 @@
 
 package android.federatedcompute;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.federatedcompute.ExampleStoreService.QueryCallback;
 import android.federatedcompute.aidl.IExampleStoreCallback;
@@ -31,9 +32,8 @@ import com.android.internal.util.Preconditions;
 
 /**
  * Forward results from the app to the wrapped AIDL callback.
- *
- * @hide
  */
+@Hide
 public class ExampleStoreQueryCallbackImpl implements QueryCallback {
     private static final String TAG = "ExampleStoreQueryCallbackImpl";
     private final IExampleStoreCallback mExampleStoreQueryCallback;
@@ -66,9 +66,8 @@ public class ExampleStoreQueryCallbackImpl implements QueryCallback {
 
     /**
      * The implementation of {@link IExampleStoreIterator}.
-     *
-     * @hide
      */
+    @Hide
     public static class IteratorAdapter extends IExampleStoreIterator.Stub {
         private final ExampleStoreIterator mIterator;
         private final Object mLock = new Object();
@@ -110,9 +109,8 @@ public class ExampleStoreQueryCallbackImpl implements QueryCallback {
     /**
      * The implementation of {@link ExampleStoreIterator.IteratorCallback} that FederatedCompute
      * pass to the apps.
-     *
-     * @hide
      */
+    @Hide
     public static final class IteratorCallbackAdapter
             implements ExampleStoreIterator.IteratorCallback {
         private final IExampleStoreIteratorCallback mExampleStoreIteratorCallback;

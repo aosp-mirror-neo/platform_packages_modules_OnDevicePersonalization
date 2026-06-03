@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.WorkerThread;
@@ -61,9 +62,8 @@ public interface KeyValueStore {
 
     /**
      * Returns the table id {@link ModelId.TableId} of KeyValueStore implementation.
-     *
-     * @hide
      */
+    @Hide
     default int getTableId(){
         return 0;
     }

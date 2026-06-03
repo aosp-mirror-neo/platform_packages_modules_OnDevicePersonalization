@@ -16,15 +16,15 @@
 
 package com.android.federatedcompute.internal.util;
 
+import android.annotation.Hide;
 import android.util.Log;
 
 import java.util.Locale;
 
 /**
  * Logger for logging to logcat with the various logcat tags.
- *
- * @hide
  */
+@Hide
 public final class LogUtil {
     /* Unified TAG for logging across Federated Compute Program app. */
     public static final String TAG = "federatedcompute";

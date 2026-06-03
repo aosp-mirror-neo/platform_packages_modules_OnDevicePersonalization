@@ -16,6 +16,7 @@
 
 package com.android.ondevicepersonalization.internal.util;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.IBinder;
@@ -28,9 +29,8 @@ import java.util.List;
 /**
  * Transfer a large byte[] object across an IPC.  Splits into
  * multiple transactions if needed.
- *
- * @hide
  */
+@Hide
 public final class ByteArrayParceledSlice implements Parcelable {
     private static final int MAX_SLICE_SIZE = IBinder.getSuggestedMaxIpcSizeBytes() - 32;
 

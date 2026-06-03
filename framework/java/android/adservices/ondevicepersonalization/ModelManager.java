@@ -21,6 +21,7 @@ import android.adservices.ondevicepersonalization.aidl.IIsolatedModelService;
 import android.adservices.ondevicepersonalization.aidl.IIsolatedModelServiceCallback;
 import android.annotation.CallbackExecutor;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.WorkerThread;
 import android.os.Bundle;
@@ -56,7 +57,7 @@ public class ModelManager {
 
     @NonNull private final IIsolatedModelService mModelService;
 
-    /** @hide */
+    @Hide
     public ModelManager(
             @NonNull IDataAccessService dataService, @NonNull IIsolatedModelService modelService) {
         mDataService = dataService;

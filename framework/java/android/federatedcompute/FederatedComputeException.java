@@ -16,6 +16,7 @@
 
 package android.federatedcompute;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 
 import java.lang.annotation.Retention;
@@ -23,15 +24,15 @@ import java.lang.annotation.RetentionPolicy;
 
 /**
  * Exception thrown by Federated Compute APIs.
- * @hide
  */
+@Hide
 public class FederatedComputeException extends Exception {
     /**
      *  Internal error.
      */
     public static final int INTERNAL_ERROR = 1;
 
-    /** @hide */
+    @Hide
     @IntDef(prefix = "ERROR_", value = {
             INTERNAL_ERROR
     })
@@ -40,7 +41,7 @@ public class FederatedComputeException extends Exception {
 
     private final @ErrorCode int mErrorCode;
 
-    /** @hide */
+    @Hide
     public FederatedComputeException(@ErrorCode int errorCode) {
         mErrorCode = errorCode;
     }

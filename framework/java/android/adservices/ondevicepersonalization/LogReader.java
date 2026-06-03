@@ -19,6 +19,7 @@ package android.adservices.ondevicepersonalization;
 import android.adservices.ondevicepersonalization.aidl.IDataAccessService;
 import android.adservices.ondevicepersonalization.aidl.IDataAccessServiceCallback;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.WorkerThread;
 import android.os.Bundle;
@@ -58,7 +59,7 @@ public class LogReader {
     @NonNull
     private final IDataAccessService mDataAccessService;
 
-    /** @hide */
+    @Hide
     public LogReader(@NonNull IDataAccessService binder) {
         mDataAccessService = Objects.requireNonNull(binder);
     }
