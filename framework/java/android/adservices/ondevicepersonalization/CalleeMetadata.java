@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.os.Parcelable;
 
@@ -23,9 +24,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Wrapper class for additional information returned with IPC results.
-*
-* @hide
 */
+@Hide
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public final class CalleeMetadata implements Parcelable {
     /** Time elapsed in callee, as measured by callee. */
@@ -124,7 +124,7 @@ public final class CalleeMetadata implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ CalleeMetadata(@NonNull android.os.Parcel in) {

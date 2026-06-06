@@ -15,6 +15,7 @@
  */
 package com.android.federatedcompute.internal.util;
 
+import android.annotation.Hide;
 import android.content.Context;
 import android.os.IBinder;
 
@@ -26,8 +27,8 @@ import java.util.function.Function;
  * Abstracts how to find and connect the service binder object.
  *
  * @param <T> The type of Service Binder.
- * @hide
  */
+@Hide
 public abstract class AbstractServiceBinder<T> {
     /** Get the {@link AbstractServiceBinder} suitable for the configuration. */
     public static <T2> AbstractServiceBinder<T2> getServiceBinderByIntent(

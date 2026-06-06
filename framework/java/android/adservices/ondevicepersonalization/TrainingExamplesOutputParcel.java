@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.Nullable;
 import android.os.Parcelable;
 
@@ -24,9 +25,8 @@ import com.android.ondevicepersonalization.internal.util.OdpParceledListSlice;
 
 /**
  * Parcelable version of {@link TrainingExamplesOutput}
- *
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genHiddenBuilder = true, genEqualsHashCode = true)
 public class TrainingExamplesOutputParcel implements Parcelable {
     /** List of training example records. */
@@ -104,7 +104,7 @@ public class TrainingExamplesOutputParcel implements Parcelable {
         return 0;
     }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     protected TrainingExamplesOutputParcel(@android.annotation.NonNull android.os.Parcel in) {
@@ -140,9 +140,8 @@ public class TrainingExamplesOutputParcel implements Parcelable {
 
     /**
      * A builder for {@link TrainingExamplesOutputParcel}
-     *
-     * @hide
      */
+    @Hide
     @SuppressWarnings("WeakerAccess")
     @DataClass.Generated.Member
     public static class Builder {

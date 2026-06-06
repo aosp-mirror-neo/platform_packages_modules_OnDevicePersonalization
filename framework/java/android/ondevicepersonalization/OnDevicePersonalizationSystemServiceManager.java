@@ -16,13 +16,14 @@
 
 package android.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.os.IBinder;
 
 /**
  * API for ODP module to interact with ODP System Server Service.
- * @hide
  */
+@Hide
 public class OnDevicePersonalizationSystemServiceManager {
     /** Identifier for the ODP binder service in system_server. */
     public static final String ON_DEVICE_PERSONALIZATION_SYSTEM_SERVICE =
@@ -30,12 +31,12 @@ public class OnDevicePersonalizationSystemServiceManager {
 
     @NonNull private final IOnDevicePersonalizationSystemService mService;
 
-    /** @hide */
+    @Hide
     public OnDevicePersonalizationSystemServiceManager(@NonNull IBinder service) {
         mService = IOnDevicePersonalizationSystemService.Stub.asInterface(service);
     }
 
-    /** @hide */
+    @Hide
     @NonNull public IOnDevicePersonalizationSystemService getService() {
         return mService;
     }

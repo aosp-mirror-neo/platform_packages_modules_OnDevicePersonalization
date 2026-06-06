@@ -23,6 +23,7 @@ import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.Nullable;
 import android.annotation.StringDef;
@@ -36,9 +37,8 @@ import java.lang.annotation.Target;
 
 /**
  * {@code com.android.internal.util.DataClass} replacement for OnDevicePersonalization module.
- *
- * @hide
  */
+@Hide
 @Retention(RetentionPolicy.SOURCE)
 @Target(ElementType.TYPE)
 public @interface DataClass {
@@ -55,9 +55,8 @@ public @interface DataClass {
      * Alternatively, for one-off customizations you can declare methods like:
      * {@code void parcelFieldName(Parcel dest, int flags)}
      * {@code static FieldType unparcelFieldName(Parcel in)}
-     *
-     * @hide
      */
+    @Hide
     boolean genParcelable() default false;
 
     /**
@@ -78,8 +77,9 @@ public @interface DataClass {
     boolean genGetters() default true;
 
     /**
-     * {@link #genGetters} with @hide
+     * {@link #genGetters} hidden
      */
+    @Hide
     boolean genHiddenGetters() default false;
 
     /**
@@ -88,8 +88,9 @@ public @interface DataClass {
     boolean genSetters() default false;
 
     /**
-     * {@link #genSetters} with @hide
+     * {@link #genSetters} hidden
      */
+    @Hide
     boolean genHiddenSetters() default false;
 
     /**
@@ -108,8 +109,9 @@ public @interface DataClass {
     boolean genConstructor() default true;
 
     /**
-     * {@link #genConstructor} with @hide
+     * {@link #genConstructor} hidden
      */
+    @Hide
     boolean genHiddenConstructor() default false;
 
     /**
@@ -121,8 +123,9 @@ public @interface DataClass {
     boolean genBuilder() default false;
 
     /**
-     * {@link #genBuilder} with @hide
+     * {@link #genBuilder} hidden
      */
+    @Hide
     boolean genHiddenBuilder() default false;
 
     /**
@@ -159,8 +162,9 @@ public @interface DataClass {
     boolean genCopyConstructor() default false;
 
     /**
-     * {@link #genCopyConstructor} with @hide
+     * {@link #genCopyConstructor} hidden
      */
+    @Hide
     boolean genHiddenCopyConstructor() default false;
 
     /**
@@ -185,8 +189,9 @@ public @interface DataClass {
     boolean genConstDefs() default true;
 
     /**
-     * {@link #genConstDefs} with @hide
+     * {@link #genConstDefs} hidden
      */
+    @Hide
     boolean genHiddenConstDefs() default false;
 
 

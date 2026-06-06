@@ -19,20 +19,16 @@ package android.adservices.ondevicepersonalization;
 
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
-import android.adservices.ondevicepersonalization.aidl.IExecuteCallback;
-import android.adservices.ondevicepersonalization.aidl.IIsFeatureEnabledCallback;
 import android.adservices.ondevicepersonalization.aidl.IOnDevicePersonalizationManagingService;
-import android.adservices.ondevicepersonalization.aidl.IRequestSurfacePackageCallback;
 import android.annotation.CallbackExecutor;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.os.Binder;
-import android.os.Bundle;
 import android.os.IBinder;
 import android.os.OutcomeReceiver;
 import android.os.PersistableBundle;
@@ -43,17 +39,14 @@ import com.android.adservices.ondevicepersonalization.flags.Flags;
 import com.android.federatedcompute.internal.util.AbstractServiceBinder;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.modules.utils.build.SdkLevel;
-import com.android.ondevicepersonalization.internal.util.ByteArrayParceledSlice;
 import com.android.ondevicepersonalization.internal.util.ExceptionInfo;
 import com.android.ondevicepersonalization.internal.util.LoggerFactory;
-import com.android.ondevicepersonalization.internal.util.PersistableBundleUtils;
 
 import java.lang.annotation.Retention;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 
-// TODO(b/289102463): Add a link to the public ODP developer documentation.
 /**
  * OnDevicePersonalizationManager provides APIs for apps to load an
  * {@link IsolatedService} in an isolated process and interact with it.
@@ -63,9 +56,19 @@ import java.util.concurrent.Executor;
  * persistent results to on-device storage which can be consumed by Federated Analytics for
  * cross-device statistical analysis or by Federated Learning for model training. The displayed
  * content and the persistent output are both not directly accessible by the calling app.
+ *
+ *  @deprecated The ODP APIs are deprecated and will not be supported in future Android releases.
+ *  There is no direct replacement API available. Developers currently integrated with these APIs
+ *  must cease further integration efforts. For comprehensive details regarding this deprecation and
+ *  the future roadmap of Privacy Sandbox on Android, please consult the official Privacy Sandbox
+ *  developer documentation and announcements:
+ *  <a href="https://privacysandbox.google.com">https://privacysandbox.google.com</a>
  */
+@Deprecated
+@FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
 public class OnDevicePersonalizationManager {
-    /** @hide */
+
+    @Hide
     public static final String ON_DEVICE_PERSONALIZATION_SERVICE =
             "on_device_personalization_service";
 
@@ -96,19 +99,16 @@ public class OnDevicePersonalizationManager {
     private static final String TAG = OnDevicePersonalizationManager.class.getSimpleName();
     private static final LoggerFactory.Logger sLogger = LoggerFactory.getLogger();
 
-    /** @hide */
+    @Hide
     @Retention(SOURCE)
     @IntDef({FEATURE_ENABLED, FEATURE_DISABLED, FEATURE_UNSUPPORTED})
     public @interface FeatureStatus {}
     /** Indicates that a feature is present and enabled on the device.  */
-    @FlaggedApi(Flags.FLAG_IS_FEATURE_ENABLED_API_ENABLED)
     public static final int FEATURE_ENABLED = 0;
     /** Indicates that a feature is present but disabled on the device.  */
-    @FlaggedApi(Flags.FLAG_IS_FEATURE_ENABLED_API_ENABLED)
     public static final int FEATURE_DISABLED = 1;
 
     /** Indicates that a feature is not supported on the device. */
-    @FlaggedApi(Flags.FLAG_IS_FEATURE_ENABLED_API_ENABLED)
     public static final int FEATURE_UNSUPPORTED = 2;
 
     private final AbstractServiceBinder<IOnDevicePersonalizationManagingService> mServiceBinder;
@@ -119,12 +119,21 @@ public class OnDevicePersonalizationManager {
     /**
      * The result of a call to {@link OnDevicePersonalizationManager#execute(ComponentName,
      * PersistableBundle, Executor, OutcomeReceiver)}
+     *
+     *  @deprecated The ODP APIs are deprecated and will not be supported in future Android
+     *  releases. There is no direct replacement API available. Developers currently integrated with
+     *  these APIs must cease further integration efforts. For comprehensive details regarding this
+     *  deprecation and the future roadmap of Privacy Sandbox on Android, please consult the
+     *  official Privacy Sandbox developer documentation and announcements:
+     *  <a href="https://privacysandbox.google.com">https://privacysandbox.google.com</a>
      */
+    @Deprecated
+    @FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
     public static class ExecuteResult {
         @Nullable private final SurfacePackageToken mSurfacePackageToken;
         @Nullable private final byte[] mOutputData;
 
-        /** @hide */
+        @Hide
         ExecuteResult(
                 @Nullable SurfacePackageToken surfacePackageToken,
                 @Nullable byte[] outputData) {
@@ -153,7 +162,7 @@ public class OnDevicePersonalizationManager {
         }
     }
 
-    /** @hide */
+    @Hide
     public OnDevicePersonalizationManager(Context context) {
         this(
                 context,
@@ -167,7 +176,7 @@ public class OnDevicePersonalizationManager {
                         IOnDevicePersonalizationManagingService.Stub::asInterface));
     }
 
-    /** @hide */
+    @Hide
     @VisibleForTesting
     public OnDevicePersonalizationManager(
             Context context,
@@ -225,113 +234,21 @@ public class OnDevicePersonalizationManager {
             throw new IllegalArgumentException("missing service class name");
         }
         long startTimeMillis = SystemClock.elapsedRealtime();
-
         try {
             final IOnDevicePersonalizationManagingService odpService =
                     mServiceBinder.getService(executor);
 
-            try {
-                IExecuteCallback callbackWrapper =
-                        new IExecuteCallback.Stub() {
-                            @Override
-                            public void onSuccess(
-                                    Bundle callbackResult, CalleeMetadata calleeMetadata) {
-                                final long token = Binder.clearCallingIdentity();
-                                try {
-                                    executor.execute(
-                                            () -> {
-                                                try {
-                                                    SurfacePackageToken surfacePackageToken = null;
-                                                    if (callbackResult != null) {
-                                                        String tokenString =
-                                                                callbackResult.getString(
-                                                                        Constants
-                                                                                .EXTRA_SURFACE_PACKAGE_TOKEN_STRING);
-                                                        if (tokenString != null
-                                                                && !tokenString.isBlank()) {
-                                                            surfacePackageToken =
-                                                                    new SurfacePackageToken(
-                                                                            tokenString);
-                                                        }
-                                                    }
-                                                    receiver.onResult(
-                                                            new ExecuteResult(
-                                                                    surfacePackageToken, null));
-                                                } catch (Exception e) {
-                                                    receiver.onError(e);
-                                                }
-                                            });
-                                } finally {
-                                    Binder.restoreCallingIdentity(token);
-                                    logApiCallStats(
-                                            odpService,
-                                            service.getPackageName(),
-                                            Constants.API_NAME_EXECUTE,
-                                            SystemClock.elapsedRealtime() - startTimeMillis,
-                                            calleeMetadata.getServiceEntryTimeMillis()
-                                                    - startTimeMillis,
-                                            SystemClock.elapsedRealtime()
-                                                    - calleeMetadata.getCallbackInvokeTimeMillis(),
-                                            Constants.STATUS_SUCCESS);
-                                }
-                            }
+            logApiCallStats(
+                    odpService,
+                    service.getPackageName(),
+                    Constants.API_NAME_EXECUTE,
+                    SystemClock.elapsedRealtime() - startTimeMillis,
+                    /* rpcCallLatencyMillis= */ 0,
+                    /* rpcReturnLatencyMillis= */ 0,
+                    Constants.STATUS_API_DISABLED);
 
-                            @Override
-                            public void onError(
-                                    int errorCode,
-                                    int isolatedServiceErrorCode,
-                                    byte[] serializedExceptionInfo,
-                                    CalleeMetadata calleeMetadata) {
-                                final long token = Binder.clearCallingIdentity();
-                                try {
-                                    executor.execute(
-                                            () -> {
-                                                receiver.onError(
-                                                        createException(
-                                                                errorCode, isolatedServiceErrorCode,
-                                                                serializedExceptionInfo, mContext));
-                                            });
-                                } finally {
-                                    Binder.restoreCallingIdentity(token);
-                                    logApiCallStats(
-                                            odpService,
-                                            service.getPackageName(),
-                                            Constants.API_NAME_EXECUTE,
-                                            SystemClock.elapsedRealtime() - startTimeMillis,
-                                            calleeMetadata.getServiceEntryTimeMillis()
-                                                    - startTimeMillis,
-                                            SystemClock.elapsedRealtime()
-                                                    - calleeMetadata.getCallbackInvokeTimeMillis(),
-                                            errorCode);
-                                }
-                            }
-                        };
-
-                Bundle wrappedParams = new Bundle();
-                wrappedParams.putParcelable(
-                        Constants.EXTRA_APP_PARAMS_SERIALIZED,
-                        new ByteArrayParceledSlice(PersistableBundleUtils.toByteArray(params)));
-                String appPackageName =
-                        mContext.getPackageManager().getNameForUid(Binder.getCallingUid());
-                odpService.execute(
-                        appPackageName,
-                        service,
-                        wrappedParams,
-                        new CallerMetadata.Builder().setStartTimeMillis(startTimeMillis).build(),
-                        ExecuteOptionsParcel.DEFAULT,
-                        callbackWrapper);
-            } catch (Exception e) {
-                logApiCallStats(
-                        odpService,
-                        service.getPackageName(),
-                        Constants.API_NAME_EXECUTE,
-                        SystemClock.elapsedRealtime() - startTimeMillis,
-                        0,
-                        0,
-                        Constants.STATUS_INTERNAL_ERROR);
-                receiver.onError(e);
-            }
-
+            receiver.onError(
+                    new IllegalStateException("This API is deprecated and no longer functional."));
         } catch (Exception e) {
             receiver.onError(e);
         }
@@ -352,7 +269,6 @@ public class OnDevicePersonalizationManager {
      *     ExecuteInIsolatedServiceResponse}. For error case, the receiver returns an {@link
      *     OnDevicePersonalizationException} if execution of the handler fails.
      */
-    @FlaggedApi(Flags.FLAG_EXECUTE_IN_ISOLATED_SERVICE_API_ENABLED)
     public void executeInIsolatedService(
             @NonNull ExecuteInIsolatedServiceRequest request,
             @NonNull @CallbackExecutor Executor executor,
@@ -366,127 +282,17 @@ public class OnDevicePersonalizationManager {
             final IOnDevicePersonalizationManagingService odpService =
                     mServiceBinder.getService(executor);
 
-            try {
-                IExecuteCallback callbackWrapper =
-                        new IExecuteCallback.Stub() {
-                            @Override
-                            public void onSuccess(
-                                    Bundle callbackResult, CalleeMetadata calleeMetadata) {
-                                final long token = Binder.clearCallingIdentity();
-                                try {
-                                    executor.execute(
-                                            () -> {
-                                                try {
-                                                    SurfacePackageToken surfacePackageToken = null;
-                                                    if (callbackResult != null) {
-                                                        String tokenString =
-                                                                callbackResult.getString(
-                                                                        Constants
-                                                                                .EXTRA_SURFACE_PACKAGE_TOKEN_STRING);
-                                                        if (tokenString != null
-                                                                && !tokenString.isBlank()) {
-                                                            surfacePackageToken =
-                                                                    new SurfacePackageToken(
-                                                                            tokenString);
-                                                        }
-                                                    }
-                                                    int intValue = -1;
-                                                    if (request.getOutputSpec().getOutputType()
-                                                            == ExecuteInIsolatedServiceRequest
-                                                                    .OutputSpec
-                                                                    .OUTPUT_TYPE_BEST_VALUE) {
-                                                        intValue =
-                                                                callbackResult.getInt(
-                                                                        Constants
-                                                                                .EXTRA_OUTPUT_BEST_VALUE);
-                                                    }
+            logApiCallStats(
+                    odpService,
+                    request.getService().getPackageName(),
+                    Constants.API_NAME_EXECUTE,
+                    SystemClock.elapsedRealtime() - startTimeMillis,
+                    /* rpcCallLatencyMillis= */ 0,
+                    /* rpcReturnLatencyMillis= */ 0,
+                    Constants.STATUS_API_DISABLED);
 
-                                                    receiver.onResult(
-                                                            new ExecuteInIsolatedServiceResponse(
-                                                                    surfacePackageToken, intValue));
-                                                } catch (Exception e) {
-                                                    receiver.onError(e);
-                                                }
-                                            });
-                                } finally {
-                                    Binder.restoreCallingIdentity(token);
-                                    logApiCallStats(
-                                            odpService,
-                                            request.getService().getPackageName(),
-                                            Constants.API_NAME_EXECUTE,
-                                            SystemClock.elapsedRealtime() - startTimeMillis,
-                                            calleeMetadata.getServiceEntryTimeMillis()
-                                                    - startTimeMillis,
-                                            SystemClock.elapsedRealtime()
-                                                    - calleeMetadata.getCallbackInvokeTimeMillis(),
-                                            Constants.STATUS_SUCCESS);
-                                }
-                            }
-
-                            @Override
-                            public void onError(
-                                    int errorCode,
-                                    int isolatedServiceErrorCode,
-                                    byte[] serializedExceptionInfo,
-                                    CalleeMetadata calleeMetadata) {
-                                final long token = Binder.clearCallingIdentity();
-                                try {
-                                    executor.execute(
-                                            () -> {
-                                                receiver.onError(
-                                                        // We can skip translating to legacy error
-                                                        // codes for the new API.
-                                                        createException(
-                                                                errorCode,
-                                                                isolatedServiceErrorCode,
-                                                                serializedExceptionInfo,
-                                                                mContext,
-                                                                /* translateToLegacyErrorCode= */ false));
-                                            });
-                                } finally {
-                                    Binder.restoreCallingIdentity(token);
-                                    logApiCallStats(
-                                            odpService,
-                                            request.getService().getPackageName(),
-                                            Constants.API_NAME_EXECUTE,
-                                            SystemClock.elapsedRealtime() - startTimeMillis,
-                                            calleeMetadata.getServiceEntryTimeMillis()
-                                                    - startTimeMillis,
-                                            SystemClock.elapsedRealtime()
-                                                    - calleeMetadata.getCallbackInvokeTimeMillis(),
-                                            errorCode);
-                                }
-                            }
-                        };
-
-                Bundle wrappedParams = new Bundle();
-                wrappedParams.putParcelable(
-                        Constants.EXTRA_APP_PARAMS_SERIALIZED,
-                        new ByteArrayParceledSlice(
-                                PersistableBundleUtils.toByteArray(request.getAppParams())));
-                String appPackageName =
-                        mContext.getPackageManager().getNameForUid(Binder.getCallingUid());
-                odpService.execute(
-                        appPackageName,
-                        request.getService(),
-                        wrappedParams,
-                        new CallerMetadata.Builder().setStartTimeMillis(startTimeMillis).build(),
-                        request.getOutputSpec() == null
-                                ? ExecuteOptionsParcel.DEFAULT
-                                : new ExecuteOptionsParcel(request.getOutputSpec()),
-                        callbackWrapper);
-            } catch (Exception e) {
-                logApiCallStats(
-                        odpService,
-                        request.getService().getPackageName(),
-                        Constants.API_NAME_EXECUTE,
-                        SystemClock.elapsedRealtime() - startTimeMillis,
-                        0,
-                        0,
-                        Constants.STATUS_INTERNAL_ERROR);
-                receiver.onError(e);
-            }
-
+            receiver.onError(
+                    new IllegalStateException("This API is deprecated and no longer functional."));
         } catch (Exception e) {
             receiver.onError(e);
         }
@@ -546,95 +352,18 @@ public class OnDevicePersonalizationManager {
         try {
             final IOnDevicePersonalizationManagingService service =
                     Objects.requireNonNull(mServiceBinder.getService(executor));
-            long serviceInvokedTimeMillis = SystemClock.elapsedRealtime();
 
-            try {
-                IRequestSurfacePackageCallback callbackWrapper =
-                        new IRequestSurfacePackageCallback.Stub() {
-                            @Override
-                            public void onSuccess(
-                                    SurfaceControlViewHost.SurfacePackage surfacePackage,
-                                    CalleeMetadata calleeMetadata) {
-                                final long token = Binder.clearCallingIdentity();
-                                try {
-                                    executor.execute(
-                                            () -> {
-                                                receiver.onResult(surfacePackage);
-                                            });
-                                } finally {
-                                    Binder.restoreCallingIdentity(token);
-                                    logApiCallStats(
-                                            service,
-                                            "",
-                                            Constants.API_NAME_REQUEST_SURFACE_PACKAGE,
-                                            SystemClock.elapsedRealtime() - startTimeMillis,
-                                            0,
-                                            SystemClock.elapsedRealtime()
-                                                    - calleeMetadata.getCallbackInvokeTimeMillis(),
-                                            Constants.STATUS_SUCCESS);
-                                }
-                            }
+            logApiCallStats(
+                    service,
+                    /* sdkPackageName= */ "",
+                    Constants.API_NAME_REQUEST_SURFACE_PACKAGE,
+                    SystemClock.elapsedRealtime() - startTimeMillis,
+                    /* rpcCallLatencyMillis= */ 0,
+                    /* rpcReturnLatencyMillis= */ 0,
+                    Constants.STATUS_API_DISABLED);
 
-                            @Override
-                            public void onError(
-                                    int errorCode,
-                                    int isolatedServiceErrorCode,
-                                    byte[] serializedExceptionInfo,
-                                    CalleeMetadata calleeMetadata) {
-                                final long token = Binder.clearCallingIdentity();
-                                try {
-                                    executor.execute(
-                                            () ->
-                                                    receiver.onError(
-                                                            createException(
-                                                                    errorCode,
-                                                                    isolatedServiceErrorCode,
-                                                                    serializedExceptionInfo,
-                                                                    mContext)));
-                                } finally {
-                                    Binder.restoreCallingIdentity(token);
-                                    logApiCallStats(
-                                            service,
-                                            "",
-                                            Constants.API_NAME_REQUEST_SURFACE_PACKAGE,
-                                            SystemClock.elapsedRealtime() - startTimeMillis,
-                                            0,
-                                            SystemClock.elapsedRealtime()
-                                                    - calleeMetadata.getCallbackInvokeTimeMillis(),
-                                            errorCode);
-                                }
-                            }
-                        };
-
-                service.requestSurfacePackage(
-                        surfacePackageToken.getTokenString(),
-                        surfaceViewHostToken,
-                        displayId,
-                        width,
-                        height,
-                        new CallerMetadata.Builder().setStartTimeMillis(startTimeMillis).build(),
-                        callbackWrapper);
-                logApiCallStats(
-                        service,
-                        "",
-                        Constants.API_NAME_REQUEST_SURFACE_PACKAGE,
-                        SystemClock.elapsedRealtime() - startTimeMillis,
-                        SystemClock.elapsedRealtime() - serviceInvokedTimeMillis,
-                        0,
-                        Constants.STATUS_SUCCESS);
-
-            } catch (Exception e) {
-                logApiCallStats(
-                        service,
-                        "",
-                        Constants.API_NAME_REQUEST_SURFACE_PACKAGE,
-                        SystemClock.elapsedRealtime() - startTimeMillis,
-                        0,
-                        0,
-                        Constants.STATUS_INTERNAL_ERROR);
-                receiver.onError(e);
-            }
-
+            receiver.onError(
+                    new IllegalStateException("This API is deprecated and no longer functional."));
         } catch (Exception e) {
             receiver.onError(e);
         }
@@ -649,7 +378,6 @@ public class OnDevicePersonalizationManager {
      *                 on success or {@link Exception} on failure.  The exception type is
      *                 {@link IllegalStateException} if the service is not available.
      */
-    @FlaggedApi(Flags.FLAG_IS_FEATURE_ENABLED_API_ENABLED)
     public void queryFeatureAvailability(
             @NonNull String featureName,
             @NonNull @CallbackExecutor Executor executor,
@@ -665,46 +393,17 @@ public class OnDevicePersonalizationManager {
             final IOnDevicePersonalizationManagingService service =
                     Objects.requireNonNull(mServiceBinder.getService(executor));
 
-            try {
-                IIsFeatureEnabledCallback callbackWrapper = new IIsFeatureEnabledCallback.Stub() {
-                    @Override
-                    public void onResult(int result, CalleeMetadata calleeMetadata) {
-                        final long token = Binder.clearCallingIdentity();
-                        try {
-                            executor.execute(
-                                    () -> {
-                                        receiver.onResult(result);
-                                    });
-                        } finally {
-                            Binder.restoreCallingIdentity(token);
-                            logApiCallStats(
-                                    service,
-                                    "",
-                                    Constants.API_NAME_IS_FEATURE_ENABLED,
-                                    SystemClock.elapsedRealtime() - startTimeMillis,
-                                    calleeMetadata.getServiceEntryTimeMillis()
-                                            - startTimeMillis,
-                                    SystemClock.elapsedRealtime()
-                                            - calleeMetadata.getCallbackInvokeTimeMillis(),
-                                    Constants.STATUS_SUCCESS);
-                        }
-                    }
-                };
-                service.isFeatureEnabled(
-                        featureName,
-                        new CallerMetadata.Builder().setStartTimeMillis(startTimeMillis).build(),
-                        callbackWrapper);
-            } catch (Exception e) {
-                logApiCallStats(
-                        service,
-                        "",
-                        Constants.API_NAME_IS_FEATURE_ENABLED,
-                        SystemClock.elapsedRealtime() - startTimeMillis,
-                        0,
-                        0,
-                        Constants.STATUS_INTERNAL_ERROR);
-                receiver.onError(e);
-            }
+            logApiCallStats(
+                    service,
+                    /* sdkPackageName= */ "",
+                    Constants.API_NAME_IS_FEATURE_ENABLED,
+                    SystemClock.elapsedRealtime() - startTimeMillis,
+                    /* rpcCallLatencyMillis= */ 0,
+                    /* rpcReturnLatencyMillis= */ 0,
+                    Constants.STATUS_API_DISABLED);
+
+            receiver.onError(
+                    new IllegalStateException("This API is deprecated and no longer functional."));
         } catch (Exception e) {
             receiver.onError(e);
         }

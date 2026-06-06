@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.os.Parcelable;
 
@@ -24,9 +25,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Values for OS versions.
-*
-* @hide
 */
+@Hide
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public final class OSVersion implements Parcelable {
     /** Major OS version. */
@@ -141,7 +141,7 @@ public final class OSVersion implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ OSVersion(@NonNull android.os.Parcel in) {

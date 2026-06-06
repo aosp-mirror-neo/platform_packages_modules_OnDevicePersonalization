@@ -16,13 +16,13 @@
 
 package com.android.ondevicepersonalization.services;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 
 /**
  * Exception thrown inside the ODP service.
- *
- * @hide
  */
+@Hide
 public class OdpServiceException extends Exception {
     private final int mErrorCode;
 

@@ -17,6 +17,7 @@ package com.android.ondevicepersonalization.internal.util;
 
 import static java.util.Collections.emptySet;
 
+import android.annotation.Hide;
 import android.annotation.Nullable;
 import android.os.Parcel;
 import android.util.ArrayMap;
@@ -36,9 +37,8 @@ import java.util.regex.Pattern;
  * Implementations should be stateless.
  *
  * @param <T> the type being [un]parcelled
- *
- * @hide
  */
+@Hide
 public interface Parcelling<T> {
 
     /**

@@ -16,11 +16,12 @@
 
 package android.federatedcompute.common;
 
+import android.annotation.Hide;
+
 /**
  * Constants for FederatedCompute packages and services.
- *
- * @hide
  */
+@Hide
 public final class ClientConstants {
     // Status code constants.
     public static final int STATUS_SUCCESS = 0;

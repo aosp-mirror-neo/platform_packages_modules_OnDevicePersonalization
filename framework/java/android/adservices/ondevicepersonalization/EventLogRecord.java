@@ -16,12 +16,15 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.ContentValues;
 import android.os.Parcelable;
 
+import com.android.adservices.ondevicepersonalization.flags.Flags;
 import com.android.ondevicepersonalization.internal.util.AnnotationValidations;
 import com.android.ondevicepersonalization.internal.util.DataClass;
 
@@ -39,7 +42,16 @@ import java.time.Instant;
  * The contents of the EVENTS table can be
  * consumed by Federated Learning facilitated model training, or Federated Analytics facilitated
  * cross-device statistical analysis.
+ *
+ *  @deprecated The ODP APIs are deprecated and will not be supported in future Android releases.
+ *  There is no direct replacement API available. Developers currently integrated with these APIs
+ *  must cease further integration efforts. For comprehensive details regarding this deprecation and
+ *  the future roadmap of Privacy Sandbox on Android, please consult the official Privacy Sandbox
+ *  developer documentation and announcements:
+ *  <a href="https://privacysandbox.google.com">https://privacysandbox.google.com</a>
  */
+@Deprecated
+@FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public final class EventLogRecord implements Parcelable {
     /**
@@ -59,8 +71,8 @@ public final class EventLogRecord implements Parcelable {
 
     /**
      * Time of the event in milliseconds.
-     * @hide
      */
+    @Hide
     private long mTimeMillis = 0;
 
     /**
@@ -91,9 +103,8 @@ public final class EventLogRecord implements Parcelable {
     }
 
     abstract static class BaseBuilder {
-        /**
-         * @hide
-         */
+
+        @Hide
         public abstract Builder setTimeMillis(long value);
     }
 
@@ -158,9 +169,8 @@ public final class EventLogRecord implements Parcelable {
 
     /**
      * Time of the event in milliseconds.
-     *
-     * @hide
      */
+    @Hide
     @DataClass.Generated.Member
     public long getTimeMillis() {
         return mTimeMillis;
@@ -245,7 +255,7 @@ public final class EventLogRecord implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ EventLogRecord(@NonNull android.os.Parcel in) {
@@ -291,8 +301,17 @@ public final class EventLogRecord implements Parcelable {
 
     /**
      * A builder for {@link EventLogRecord}
+     *
+     *  @deprecated The ODP APIs are deprecated and will not be supported in future Android
+     *  releases. There is no direct replacement API available. Developers currently integrated with
+     *  these APIs must cease further integration efforts. For comprehensive details regarding this
+     *  deprecation and the future roadmap of Privacy Sandbox on Android, please consult the
+     *  official Privacy Sandbox developer documentation and announcements:
+     *  <a href="https://privacysandbox.google.com">https://privacysandbox.google.com</a>
      */
     @SuppressWarnings("WeakerAccess")
+    @Deprecated
+    @FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
     @DataClass.Generated.Member
     public static final class Builder extends BaseBuilder {
 
@@ -336,9 +355,8 @@ public final class EventLogRecord implements Parcelable {
 
         /**
          * Time of the event in milliseconds.
-         *
-         * @hide
          */
+        @Hide
         @DataClass.Generated.Member
         @Override
         public @NonNull Builder setTimeMillis(long value) {

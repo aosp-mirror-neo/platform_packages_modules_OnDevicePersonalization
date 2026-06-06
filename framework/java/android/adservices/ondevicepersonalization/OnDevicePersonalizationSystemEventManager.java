@@ -19,17 +19,17 @@ package android.adservices.ondevicepersonalization;
 import static android.adservices.ondevicepersonalization.OnDevicePersonalizationPermissions.NOTIFY_MEASUREMENT_EVENT;
 
 import android.adservices.ondevicepersonalization.aidl.IOnDevicePersonalizationManagingService;
-import android.adservices.ondevicepersonalization.aidl.IRegisterMeasurementEventCallback;
 import android.annotation.CallbackExecutor;
+import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.RequiresPermission;
 import android.annotation.SystemApi;
 import android.content.Context;
-import android.os.Binder;
-import android.os.Bundle;
 import android.os.OutcomeReceiver;
 import android.os.SystemClock;
 
+import com.android.adservices.ondevicepersonalization.flags.Flags;
 import com.android.federatedcompute.internal.util.AbstractServiceBinder;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.ondevicepersonalization.internal.util.LoggerFactory;
@@ -40,11 +40,20 @@ import java.util.concurrent.Executor;
 
 /**
  * Provides APIs for the platform to signal events that are to be handled by the ODP service.
- * @hide
+ *
+ * @deprecated The ODP APIs are deprecated and will not be supported in future Android releases.
+ * There is no direct replacement API available. Developers currently integrated with these APIs
+ * must cease further integration efforts. For comprehensive details regarding this deprecation and
+ * the future roadmap of Privacy Sandbox on Android, please consult the official Privacy Sandbox
+ * developer documentation and announcements:
+ * <a href="https://privacysandbox.google.com">https://privacysandbox.google.com</a>
  */
 @SystemApi
+@Deprecated
+@FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
 public class OnDevicePersonalizationSystemEventManager {
-    /** @hide */
+
+    @Hide
     public static final String ON_DEVICE_PERSONALIZATION_SYSTEM_EVENT_SERVICE =
             "on_device_personalization_system_event_service";
     private static final String INTENT_FILTER_ACTION =
@@ -61,7 +70,7 @@ public class OnDevicePersonalizationSystemEventManager {
     private final AbstractServiceBinder<IOnDevicePersonalizationManagingService> mServiceBinder;
     private final Context mContext;
 
-    /** @hide */
+    @Hide
     public OnDevicePersonalizationSystemEventManager(Context context) {
         this(
                 context,
@@ -75,7 +84,7 @@ public class OnDevicePersonalizationSystemEventManager {
                         IOnDevicePersonalizationManagingService.Stub::asInterface));
     }
 
-    /** @hide */
+    @Hide
     @VisibleForTesting
     public OnDevicePersonalizationSystemEventManager(
             Context context,
@@ -105,59 +114,10 @@ public class OnDevicePersonalizationSystemEventManager {
         Objects.requireNonNull(receiver);
         long startTimeMillis = SystemClock.elapsedRealtime();
 
-        final IOnDevicePersonalizationManagingService service =
-                mServiceBinder.getService(executor);
-
         try {
-            Bundle bundle = new Bundle();
-            bundle.putParcelable(Constants.EXTRA_MEASUREMENT_WEB_TRIGGER_PARAMS,
-                    new MeasurementWebTriggerEventParamsParcel(measurementWebTriggerEvent));
-            // TODO(b/301732670): Update method name in service.
-            service.registerMeasurementEvent(
-                    Constants.MEASUREMENT_EVENT_TYPE_WEB_TRIGGER,
-                    bundle,
-                    new CallerMetadata.Builder().setStartTimeMillis(startTimeMillis).build(),
-                    new IRegisterMeasurementEventCallback.Stub() {
-                        @Override
-                        public void onSuccess(CalleeMetadata calleeMetadata) {
-                            final long token = Binder.clearCallingIdentity();
-                            try {
-                                executor.execute(() -> receiver.onResult(null));
-                            } finally {
-                                Binder.restoreCallingIdentity(token);
-                                logApiCallStats(
-                                        service,
-                                        "",
-                                        Constants.API_NAME_NOTIFY_MEASUREMENT_EVENT,
-                                        SystemClock.elapsedRealtime() - startTimeMillis,
-                                        calleeMetadata.getServiceEntryTimeMillis() - startTimeMillis,
-                                        SystemClock.elapsedRealtime()
-                                                - calleeMetadata.getCallbackInvokeTimeMillis(),
-                                        Constants.STATUS_SUCCESS);
-                            }
-                        }
-                        @Override
-                        public void onError(int errorCode, CalleeMetadata calleeMetadata) {
-                            final long token = Binder.clearCallingIdentity();
-                            try {
-                                executor.execute(() -> receiver.onError(
-                                        new IllegalStateException("Error: " + errorCode)));
-                            } finally {
-                                Binder.restoreCallingIdentity(token);
-                                logApiCallStats(
-                                        service,
-                                        "",
-                                        Constants.API_NAME_NOTIFY_MEASUREMENT_EVENT,
-                                        SystemClock.elapsedRealtime() - startTimeMillis,
-                                        calleeMetadata.getServiceEntryTimeMillis() - startTimeMillis,
-                                        SystemClock.elapsedRealtime()
-                                                - calleeMetadata.getCallbackInvokeTimeMillis(),
-                                        errorCode);
-                            }
-                        }
-                    }
-            );
-        } catch (IllegalArgumentException | NullPointerException e) {
+            final IOnDevicePersonalizationManagingService service =
+                    mServiceBinder.getService(executor);
+
             logApiCallStats(
                     service,
                     "",
@@ -165,17 +125,11 @@ public class OnDevicePersonalizationSystemEventManager {
                     SystemClock.elapsedRealtime() - startTimeMillis,
                     0,
                     0,
-                    Constants.STATUS_INTERNAL_ERROR);
-            throw e;
+                    Constants.STATUS_API_DISABLED);
+
+            receiver.onError(
+                    new IllegalStateException("This API is deprecated and no longer functional."));
         } catch (Exception e) {
-            logApiCallStats(
-                    service,
-                    "",
-                    Constants.API_NAME_NOTIFY_MEASUREMENT_EVENT,
-                    SystemClock.elapsedRealtime() - startTimeMillis,
-                    0,
-                    0,
-                    Constants.STATUS_INTERNAL_ERROR);
             receiver.onError(e);
         }
     }

@@ -16,6 +16,7 @@
 
 package com.android.ondevicepersonalization.internal.util;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 
 import java.io.ByteArrayInputStream;
@@ -28,10 +29,11 @@ import java.util.Objects;
 
 /**
  * Information about an exception chain in the ODP service or an IsolatedService.
- * @hide
  */
+@Hide
 public class ExceptionInfo implements Serializable {
-    /** @hide */
+
+    @Hide
     static class ExceptionInfoElement implements Serializable {
         String mExceptionClass;
         String mMessage;

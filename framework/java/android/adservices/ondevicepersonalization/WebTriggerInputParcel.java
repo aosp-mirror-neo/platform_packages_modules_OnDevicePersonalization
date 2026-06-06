@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.net.Uri;
 import android.os.Parcelable;
@@ -25,8 +26,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Parcelable version of {@link WebTriggerInput}.
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genHiddenBuilder = true)
 public final class WebTriggerInputParcel implements Parcelable {
     /** The destination URL (landing page) where the trigger registration occurred. */
@@ -110,7 +111,7 @@ public final class WebTriggerInputParcel implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ WebTriggerInputParcel(@NonNull android.os.Parcel in) {
@@ -150,8 +151,8 @@ public final class WebTriggerInputParcel implements Parcelable {
 
     /**
      * A builder for {@link WebTriggerInputParcel}
-     * @hide
      */
+    @Hide
     @SuppressWarnings("WeakerAccess")
     @DataClass.Generated.Member
     public static final class Builder {

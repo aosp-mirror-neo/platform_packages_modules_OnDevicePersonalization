@@ -16,15 +16,15 @@
 
 package com.android.ondevicepersonalization.internal.util;
 
+import android.annotation.Hide;
 import android.util.Log;
 
 import java.util.Locale;
 
 /**
  * Logger factory to create logger for logging to logcat with the various logcat tags.
- *
- * @hide
  */
+@Hide
 public class LoggerFactory {
     // TODO(b/286404204): Add additional log tags
     public static final String TAG = "ondevicepersonalization";
@@ -37,9 +37,8 @@ public class LoggerFactory {
 
     /**
      * Logger for logging to logcat with the various logcat tags.
-     *
-     * @hide
      */
+    @Hide
     public static class Logger {
         private final String mTag;
 

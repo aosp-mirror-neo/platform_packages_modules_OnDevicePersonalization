@@ -16,6 +16,7 @@
 
 package android.federatedcompute.common;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 
 import com.android.ondevicepersonalization.internal.util.AnnotationValidations;
@@ -23,9 +24,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * The request to schedule federated computation job.
- *
- * @hide
  */
+@Hide
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public class ScheduleFederatedComputeRequest {
     @NonNull private final TrainingOptions mTrainingOptions;

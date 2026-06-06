@@ -15,13 +15,14 @@
  */
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.os.Parcelable;
 
 import com.android.ondevicepersonalization.internal.util.AnnotationValidations;
 import com.android.ondevicepersonalization.internal.util.DataClass;
 
-/** @hide */
+@Hide
 @DataClass(genAidl = false, genBuilder = false)
 public class ExecuteOptionsParcel implements Parcelable {
     /** Default value is OUTPUT_TYPE_NULL. */
@@ -32,16 +33,15 @@ public class ExecuteOptionsParcel implements Parcelable {
 
     public static ExecuteOptionsParcel DEFAULT = new ExecuteOptionsParcel();
 
-    /** @hide */
+    @Hide
     public ExecuteOptionsParcel(@NonNull ExecuteInIsolatedServiceRequest.OutputSpec options) {
         this(options.getOutputType(), options.getMaxIntValue());
     }
 
     /**
      * Create a default instance of {@link ExecuteOptionsParcel}.
-     *
-     * @hide
      */
+    @Hide
     private ExecuteOptionsParcel() {
         this(ExecuteInIsolatedServiceRequest.OutputSpec.OUTPUT_TYPE_NULL, -1);
     }
@@ -105,7 +105,7 @@ public class ExecuteOptionsParcel implements Parcelable {
         return 0;
     }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     protected ExecuteOptionsParcel(@NonNull android.os.Parcel in) {

@@ -16,6 +16,7 @@
 
 package com.android.odp.module.common.data;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 
 import com.android.ondevicepersonalization.internal.util.AnnotationValidations;
@@ -117,9 +118,8 @@ public class OdpAuthorizationToken {
 
     /**
      * A builder for {@link OdpAuthorizationToken}
-     *
-     * @hide
      */
+    @Hide
     @SuppressWarnings("WeakerAccess")
     @DataClass.Generated.Member
     public static class Builder {

@@ -16,6 +16,7 @@
 
 package android.federatedcompute;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.os.Bundle;
 
@@ -25,9 +26,8 @@ import java.io.Closeable;
  * Iterator interface that client apps implement to return training examples. When FederatedCompute
  * runs a computation, it will call into this interface to fetch training examples to feed to the
  * computation.
- *
- * @hide
  */
+@Hide
 public interface ExampleStoreIterator extends Closeable {
     /** Called when FederatedCompute needs another example. */
     void next(@NonNull IteratorCallback callback);

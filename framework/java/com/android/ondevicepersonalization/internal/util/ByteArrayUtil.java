@@ -16,6 +16,8 @@
 
 package com.android.ondevicepersonalization.internal.util;
 
+import android.annotation.Hide;
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -24,9 +26,8 @@ import java.io.ObjectOutputStream;
 
 /**
  * Util class to handle different object conversion from/to byte array.
- *
- * @hide
  */
+@Hide
 public class ByteArrayUtil {
     /** serialize an object to byte array. The object need implement Serializable. */
     public static byte[] serializeObject(Object input) {

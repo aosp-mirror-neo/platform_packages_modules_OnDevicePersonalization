@@ -16,6 +16,7 @@
 
 package android.federatedcompute.common;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.ComponentName;
@@ -27,9 +28,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Training options when schedule federated computation job.
- *
- * @hide
  */
+@Hide
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public final class TrainingOptions implements Parcelable {
     /**
@@ -188,7 +188,7 @@ public final class TrainingOptions implements Parcelable {
         return 0;
     }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ TrainingOptions(@NonNull android.os.Parcel in) {

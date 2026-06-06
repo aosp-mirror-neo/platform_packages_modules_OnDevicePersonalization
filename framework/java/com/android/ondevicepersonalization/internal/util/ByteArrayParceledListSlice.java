@@ -16,6 +16,7 @@
 
 package com.android.ondevicepersonalization.internal.util;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.Parcel;
@@ -30,9 +31,8 @@ import java.util.List;
 /**
  * Transfer a large list of byte[] objects across an IPC.  Splits into
  * multiple transactions if needed.
- *
- * @hide
  */
+@Hide
 public final class ByteArrayParceledListSlice extends BaseOdpParceledListSlice<byte[]> {
     @SuppressWarnings("unchecked")
     @NonNull

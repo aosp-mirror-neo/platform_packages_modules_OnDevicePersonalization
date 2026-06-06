@@ -17,6 +17,7 @@ package com.android.ondevicepersonalization.internal.util;
 
 import android.annotation.ColorInt;
 import android.annotation.FloatRange;
+import android.annotation.Hide;
 import android.annotation.IntRange;
 import android.annotation.NonNull;
 import android.annotation.Size;
@@ -34,9 +35,8 @@ import java.lang.annotation.Annotation;
  * }
  * The ignored {@link Annotation} parameter is used to differentiate between overloads that would
  * otherwise have the same jvm signature. It's usually null at runtime.
- *
- * @hide
  */
+@Hide
 public class AnnotationValidations {
     private AnnotationValidations() {
     }

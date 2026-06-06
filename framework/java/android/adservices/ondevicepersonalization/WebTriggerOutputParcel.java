@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.Parcelable;
@@ -28,8 +29,8 @@ import java.util.List;
 
 /**
  * Parcelable version of {@link WebTriggerOutput}.
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genBuilder = false)
 public final class WebTriggerOutputParcel implements Parcelable {
     /**
@@ -50,7 +51,7 @@ public final class WebTriggerOutputParcel implements Parcelable {
     @DataClass.PluralOf("eventLogRecord")
     @NonNull private List<EventLogRecord> mEventLogRecords = Collections.emptyList();
 
-    /** @hide */
+    @Hide
     public WebTriggerOutputParcel(@NonNull WebTriggerOutput value) {
         this(value.getRequestLogRecord(), value.getEventLogRecords());
     }
@@ -135,7 +136,7 @@ public final class WebTriggerOutputParcel implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ WebTriggerOutputParcel(@NonNull android.os.Parcel in) {

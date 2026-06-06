@@ -16,6 +16,7 @@
 
 package android.federatedcompute.common;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.Nullable;
 import android.os.Parcelable;
@@ -27,9 +28,8 @@ import java.lang.annotation.Retention;
 
 /**
  * Training interval settings.
- *
- * @hide
  */
+@Hide
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public final class TrainingInterval implements Parcelable {
     /**
@@ -159,7 +159,7 @@ public final class TrainingInterval implements Parcelable {
         return 0;
     }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ TrainingInterval(@android.annotation.NonNull android.os.Parcel in) {

@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.Nullable;
 import android.os.Parcelable;
 
@@ -23,8 +24,8 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 
 /**
  * Parcelable version of {@link RenderInput}.
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genHiddenBuilder = true)
 public final class RenderInputParcel implements Parcelable {
     /** The width of the slot. */
@@ -109,7 +110,7 @@ public final class RenderInputParcel implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ RenderInputParcel(@android.annotation.NonNull android.os.Parcel in) {
@@ -144,8 +145,8 @@ public final class RenderInputParcel implements Parcelable {
 
     /**
      * A builder for {@link RenderInputParcel}
-     * @hide
      */
+    @Hide
     @SuppressWarnings("WeakerAccess")
     @DataClass.Generated.Member
     public static final class Builder {

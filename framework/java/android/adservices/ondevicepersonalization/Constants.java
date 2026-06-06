@@ -16,11 +16,12 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
+
 /**
  * Constants used internally in the OnDevicePersonalization Module and not used in public APIs.
- *
- * @hide
  */
+@Hide
 public class Constants {
     // Status codes used within the ODP service or returned from service to manager classes.
     // These will be mapped to existing platform exceptions or subclasses of
@@ -97,6 +98,8 @@ public class Constants {
     public static final int STATUS_DOWNLOAD_SIZE_EXCEED_CAP_ERROR = 130;
     // Store content size exceeds size limit.
     public static final int STATUS_STORAGE_SIZE_EXCEED_CAP_ERROR = 131;
+    // Status for API disabled.
+    public static final int STATUS_API_DISABLED = 132;
 
     // Operations implemented by IsolatedService.
     public static final int OP_EXECUTE = 1;

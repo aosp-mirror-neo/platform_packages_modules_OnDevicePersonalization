@@ -16,6 +16,7 @@
 
 package android.adservices.ondevicepersonalization;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.os.Parcelable;
@@ -28,8 +29,8 @@ import java.util.List;
 
 /**
  * Parcelable version of {@link ExecuteOutput}.
- * @hide
  */
+@Hide
 @DataClass(genAidl = false, genBuilder = false)
 public final class ExecuteOutputParcel implements Parcelable {
     /**
@@ -62,9 +63,8 @@ public final class ExecuteOutputParcel implements Parcelable {
      * {@link OnDevicePersonalizationManager#execute(ComponentName, PersistableBundle, java.util.concurrent.Executor, OutcomeReceiver)}
      * if the (calling app package, isolated service package) pair is present in an allow list
      * that permits data to be returned to the caller.
-     *
-     * @hide
      */
+    @Hide
     @Nullable private byte[] mOutputData = null;
 
     /**
@@ -74,12 +74,11 @@ public final class ExecuteOutputParcel implements Parcelable {
      * caller of {@link OnDevicePersonalizationManager#executeInIsolatedService} if returning data
      * from isolated processes is allowed by policy and the (calling app package, isolated service
      * package) pair is present in an allowlist that permits data to be returned.
-     *
-     * @hide
      */
+    @Hide
     private int mBestValue = -1;
 
-    /** @hide */
+    @Hide
     public ExecuteOutputParcel(@NonNull ExecuteOutput value) {
         this(
                 value.getRequestLogRecord(),
@@ -185,9 +184,8 @@ public final class ExecuteOutputParcel implements Parcelable {
      * {@link OnDevicePersonalizationManager#execute(ComponentName, PersistableBundle, java.util.concurrent.Executor, OutcomeReceiver)}
      * if the (calling app package, isolated service package) pair is present in an allow list
      * that permits data to be returned to the caller.
-     *
-     * @hide
      */
+    @Hide
     @DataClass.Generated.Member
     public @Nullable byte[] getOutputData() {
         return mOutputData;
@@ -200,9 +198,8 @@ public final class ExecuteOutputParcel implements Parcelable {
      * caller of {@link OnDevicePersonalizationManager#executeInIsolatedService} if returning data
      * from isolated processes is allowed by policy and the (calling app package, isolated service
      * package) pair is present in an allowlist that permits data to be returned.
-     *
-     * @hide
      */
+    @Hide
     @DataClass.Generated.Member
     public int getBestValue() {
         return mBestValue;
@@ -229,7 +226,7 @@ public final class ExecuteOutputParcel implements Parcelable {
     @DataClass.Generated.Member
     public int describeContents() { return 0; }
 
-    /** @hide */
+    @Hide
     @SuppressWarnings({"unchecked", "RedundantCast"})
     @DataClass.Generated.Member
     /* package-private */ ExecuteOutputParcel(@NonNull android.os.Parcel in) {

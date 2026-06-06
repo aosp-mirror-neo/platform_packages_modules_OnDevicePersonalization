@@ -16,6 +16,7 @@
 
 package com.android.ondevicepersonalization.internal.util;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -28,8 +29,8 @@ import java.util.List;
  * multiple transactions if needed.
  *
  * @param <T> Parcelable type for the List
- * @hide
  */
+@Hide
 public final class OdpParceledListSlice<T extends Parcelable> extends BaseOdpParceledListSlice<T> {
     @NonNull
     @SuppressWarnings("unchecked")

@@ -17,6 +17,7 @@
 package android.adservices.ondevicepersonalization;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 
@@ -28,7 +29,15 @@ import java.util.Objects;
  * The input data for {@link
  * IsolatedWorker#onDownloadCompleted(DownloadCompletedInput, android.os.OutcomeReceiver)}.
  *
+ *  @deprecated The ODP APIs are deprecated and will not be supported in future Android releases.
+ *  There is no direct replacement API available. Developers currently integrated with these APIs
+ *  must cease further integration efforts. For comprehensive details regarding this deprecation and
+ *  the future roadmap of Privacy Sandbox on Android, please consult the official Privacy Sandbox
+ *  developer documentation and announcements:
+ *  <a href="https://privacysandbox.google.com">https://privacysandbox.google.com</a>
  */
+@Deprecated
+@FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
 public final class DownloadCompletedInput {
     /**
      * A {@link KeyValueStore} that contains the downloaded content.
@@ -40,7 +49,6 @@ public final class DownloadCompletedInput {
      *
      * @param downloadedContents a {@link KeyValueStore} that contains the downloaded contents.
      */
-    @FlaggedApi(Flags.FLAG_DATA_CLASS_MISSING_CTORS_AND_GETTERS_ENABLED)
     public DownloadCompletedInput(
             @NonNull KeyValueStore downloadedContents) {
         this.mDownloadedContents = Objects.requireNonNull(downloadedContents);
@@ -72,10 +80,11 @@ public final class DownloadCompletedInput {
     }
 
     // TODO(b/353356413): Remove builder after it is not used in CTS.
+
     /**
      * A builder for {@link DownloadCompletedInput}
-     * @hide
      */
+    @Hide
     public static final class Builder {
         private @NonNull KeyValueStore mDownloadedContents;
 
