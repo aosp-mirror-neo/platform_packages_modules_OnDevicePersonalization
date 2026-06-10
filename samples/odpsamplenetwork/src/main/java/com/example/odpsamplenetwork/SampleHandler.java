@@ -1079,7 +1079,6 @@ public class SampleHandler implements IsolatedWorker {
         }
         String dataStr = new String(data, StandardCharsets.UTF_8);
         Log.d(TAG, "parseAd: " + id + " " + dataStr);
-        // TODO(b/263493591): Parse JSON ad.
         try (JsonReader reader = new JsonReader(new StringReader(dataStr))) {
             reader.beginObject();
             double maxCpcPrice = 0.0;
