@@ -23,7 +23,6 @@ android_test {
         ":federatedcompute-sources",
         ":common-ondevicepersonalization-sources",
         ":federatedcompute-fbs",
-        ":statslog-federatedcompute-java-gen",
         ":fcp_native_wrapper",
     ],
     defaults: [
@@ -55,6 +54,7 @@ android_test {
         "adservices-shared-spe",
         "common-ondevicepersonalization-protos",
         "adservices-shared-datastore", // For proto data store.
+        "statslog-federatedcompute",
     ],
     manifest: "AndroidManifest.xml",
     plugins: ["auto_value_plugin"],
