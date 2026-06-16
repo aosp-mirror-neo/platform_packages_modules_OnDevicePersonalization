@@ -17,13 +17,15 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-genrule {
-    name: "statslog-ondevicepersonalization-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module ondevicepersonalization" +
-        " --javaPackage com.android.ondevicepersonalization" +
-        " --javaClass OnDevicePersonalizationStatsLog",
-    out: ["com/android/ondevicepersonalization/OnDevicePersonalizationStatsLog.java"],
+java_stats_log_library {
+    name: "statslog-ondevicepersonalization",
+    module_name: "ondevicepersonalization",
+    package_name: "com.android.ondevicepersonalization",
+    class_name: "OnDevicePersonalizationStatsLog",
+    libs: ["framework-statsd.stubs.module_lib"],
+    sdk_version: "module_current",
+    min_sdk_version: "33",
+    apex_available: ["com.android.ondevicepersonalization"],
 }
 
 java_defaults {
@@ -106,7 +108,6 @@ android_app {
         ":ondevicepersonalization-sources",
         ":chronicle-sources",
         ":ondevicepersonalization-fbs",
-        ":statslog-ondevicepersonalization-java-gen",
         ":common-ondevicepersonalization-sources",
     ],
     libs: [
@@ -141,6 +142,7 @@ android_app {
         "adservices-shared-spe",
         "common-ondevicepersonalization-protos",
         "adservices-shared-datastore", // For proto data store.
+        "statslog-ondevicepersonalization",
     ],
     sdk_version: "module_current",
     min_sdk_version: "33",

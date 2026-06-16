@@ -27,7 +27,6 @@ android_test {
         ":ondevicepersonalization-sources",
         ":ondevicepersonalization-fbs",
         ":chronicle-sources",
-        ":statslog-ondevicepersonalization-java-gen",
         ":common-ondevicepersonalization-sources",
     ],
     libs: [
@@ -66,6 +65,7 @@ android_test {
         "ondevicepersonalization-testing-utils",
         "common-ondevicepersonalization-protos",
         "adservices-shared-datastore", // For proto data store.
+        "statslog-ondevicepersonalization",
     ],
     sdk_version: "module_current",
     target_sdk_version: "current",

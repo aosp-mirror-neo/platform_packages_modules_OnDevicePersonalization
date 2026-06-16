@@ -23,7 +23,6 @@ android_test {
         ":ondevicepersonalization-sources",
         ":ondevicepersonalization-fbs",
         ":chronicle-sources",
-        ":statslog-ondevicepersonalization-java-gen",
         ":common-ondevicepersonalization-sources",
     ],
     libs: [
@@ -57,8 +56,9 @@ android_test {
         "owasp-java-encoder",
         "tensorflowlite_java",
         "adservices-shared-spe",
-         "common-ondevicepersonalization-protos",
-         "adservices-shared-datastore", // For proto data store.
+        "common-ondevicepersonalization-protos",
+        "adservices-shared-datastore", // For proto data store.
+        "statslog-ondevicepersonalization",
     ],
     sdk_version: "module_current",
     target_sdk_version: "current",
