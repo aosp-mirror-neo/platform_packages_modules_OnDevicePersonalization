@@ -426,8 +426,6 @@ public class CtsOdpManagerTests {
             assertThat(receiver.getException()).isInstanceOf(IllegalStateException.class);
         }
 
-        Thread.sleep(DELAY_MILLIS);
-
         {
             var receiver = new ResultReceiver<ExecuteResult>();
             PersistableBundle appParams = new PersistableBundle();
@@ -489,15 +487,12 @@ public class CtsOdpManagerTests {
 
         // Write 1 byte.
         writeLocalData(manager, tableKey, /* writeLargeData= */ false);
-        Thread.sleep(DELAY_MILLIS);
 
         // Read and check whether value matches written value.
         readExpectedLocalData(manager, tableKey, TEST_WRITE_DATA, /* expectLargeData= */ false);
-        Thread.sleep(DELAY_MILLIS);
 
         // Remove.
         removeLocalData(manager, tableKey);
-        Thread.sleep(DELAY_MILLIS);
 
         // Read and check whether value was removed.
         checkExpectedMissingLocalData(manager, tableKey);
@@ -512,15 +507,12 @@ public class CtsOdpManagerTests {
 
         // Write 30MB.
         writeLocalData(manager, tableKey, /* writeLargeData= */ true);
-        Thread.sleep(DELAY_MILLIS);
 
         // Read and check whether value matches written value.
         readExpectedLocalData(manager, tableKey, TEST_WRITE_DATA, /* expectLargeData= */ true);
-        Thread.sleep(DELAY_MILLIS);
 
         // Remove.
         removeLocalData(manager, tableKey);
-        Thread.sleep(DELAY_MILLIS);
 
         // Read and check whether value was removed.
         checkExpectedMissingLocalData(manager, tableKey);
@@ -564,8 +556,6 @@ public class CtsOdpManagerTests {
             assertNull(receiver.getResult());
             assertThat(receiver.getException()).isInstanceOf(IllegalStateException.class);
         }
-
-        Thread.sleep(DELAY_MILLIS);
 
         // Run model inference
         {
@@ -937,9 +927,6 @@ public class CtsOdpManagerTests {
             assertThat(receiver.getException()).isInstanceOf(IllegalStateException.class);
         }
 
-        // Add delay between writing and read from db to reduce flakiness.
-        Thread.sleep(DELAY_MILLIS);
-
         {
             var receiver = new ResultReceiver<ExecuteInIsolatedServiceResponse>();
             PersistableBundle appParams = new PersistableBundle();
@@ -1013,19 +1000,13 @@ public class CtsOdpManagerTests {
 
         // Write 1 byte.
         writeLocalDataNewExecuteApi(manager, tableKey, /* writeLargeData= */ false);
-        // Add delay between writing and read from db to reduce flakiness.
-        Thread.sleep(DELAY_MILLIS);
 
         // Read and check whether value matches written value.
         readExpectedLocalDataNewExecuteApi(
                 manager, tableKey, TEST_WRITE_DATA, /* expectLargeData= */ false);
-        // Add delay between writing and read from db to reduce flakiness.
-        Thread.sleep(DELAY_MILLIS);
 
         // Remove.
         removeLocalDataNewExecuteApi(manager, tableKey);
-        // Add delay between writing and read from db to reduce flakiness.
-        Thread.sleep(DELAY_MILLIS);
 
         // Read and check whether value was removed.
         checkExpectedMissingLocalDataNewExecuteApi(manager, tableKey);
@@ -1042,19 +1023,13 @@ public class CtsOdpManagerTests {
 
         // Write 30MB.
         writeLocalDataNewExecuteApi(manager, tableKey, /* writeLargeData= */ true);
-        // Add delay between writing and read from db to reduce flakiness.
-        Thread.sleep(DELAY_MILLIS);
 
         // Read and check whether value matches written value.
         readExpectedLocalDataNewExecuteApi(
                 manager, tableKey, TEST_WRITE_DATA, /* expectLargeData= */ true);
-        // Add delay between writing and read from db to reduce flakiness.
-        Thread.sleep(DELAY_MILLIS);
 
         // Remove.
         removeLocalDataNewExecuteApi(manager, tableKey);
-        // Add delay between writing and read from db to reduce flakiness.
-        Thread.sleep(DELAY_MILLIS);
 
         checkExpectedMissingLocalDataNewExecuteApi(manager, tableKey);
     }
@@ -1102,9 +1077,6 @@ public class CtsOdpManagerTests {
             assertNull(receiver.getResult());
             assertThat(receiver.getException()).isInstanceOf(IllegalStateException.class);
         }
-
-        // Add delay between writing and read from db to reduce flakiness.
-        Thread.sleep(DELAY_MILLIS);
 
         // Run model inference
         {
