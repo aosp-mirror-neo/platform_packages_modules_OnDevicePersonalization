@@ -33,6 +33,7 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -45,6 +46,7 @@ import android.database.sqlite.SQLiteException;
 
 import androidx.test.core.app.ApplicationProvider;
 
+import com.android.adservices.shared.testing.concurrency.JobServiceCallback;
 import com.android.federatedcompute.internal.util.LogUtil;
 import com.android.federatedcompute.services.common.FederatedComputeExecutors;
 import com.android.federatedcompute.services.common.FederatedComputeJobInfo;
@@ -94,7 +96,6 @@ public class DeleteExpiredJobServiceTest {
     public static final long TEST_TTL = 200L;
 
     private static final String TASK_ID = "task_id";
-    private static final Duration THREAD_SLEEP = Duration.ofSeconds(5);
 
     private static final Context sContext = ApplicationProvider.getApplicationContext();
 
@@ -162,10 +163,10 @@ public class DeleteExpiredJobServiceTest {
         mSpyAuthTokenDao.insertAuthorizationToken(createExpiredAuthToken(TEST_EXPIRED_TOKEN2));
         mSpyAuthTokenDao.insertAuthorizationToken(createUnexpiredAuthToken(TEST_UNEXPIRED_TOKEN));
 
+        JobServiceCallback callback = new JobServiceCallback().expectJobFinished(mSpyService);
         mSpyService.onStartJob(mock(JobParameters.class));
 
-        // TODO(b/326444021): remove thread sleep after use JobServiceCallback.
-        Thread.sleep(THREAD_SLEEP.toMillis());
+        callback.assertJobFinished();
         verify(mSpyService).jobFinished(any(), eq(false));
         assertThat(
                         DatabaseUtils.queryNumEntries(
@@ -183,10 +184,10 @@ public class DeleteExpiredJobServiceTest {
                 .when(mSpyAuthTokenDao)
                 .deleteExpiredAuthorizationTokens();
 
+        JobServiceCallback callback = new JobServiceCallback().expectJobFinished(mSpyService);
         mSpyService.onStartJob(mock(JobParameters.class));
 
-        // TODO(b/326444021): remove thread sleep after use JobServiceCallback.
-        Thread.sleep(THREAD_SLEEP.toMillis());
+        callback.assertJobFinished();
         verify(mSpyService).jobFinished(any(), eq(false));
         verify(mSpyAuthTokenDao).deleteExpiredAuthorizationTokens();
         assertThat(
@@ -231,10 +232,10 @@ public class DeleteExpiredJobServiceTest {
         assertThat(mTrainingTaskDao.getTaskHistoryList(JOB_ID, POPULATION_NAME, TASK_ID))
                 .containsExactly(record1, record2);
 
+        JobServiceCallback callback = new JobServiceCallback().expectJobFinished(mSpyService);
         mSpyService.onStartJob(mock(JobParameters.class));
 
-        // TODO(b/326444021): remove thread sleep after use JobServiceCallback.
-        Thread.sleep(THREAD_SLEEP.toMillis());
+        callback.assertJobFinished();
         verify(mSpyService).jobFinished(any(), eq(false));
         assertThat(mTrainingTaskDao.getTaskHistoryList(JOB_ID, POPULATION_NAME, TASK_ID))
                 .containsExactly(record2);
@@ -300,9 +301,10 @@ public class DeleteExpiredJobServiceTest {
                         .filter(f -> mSpyService.isFileMatched(f.getName()))
                         .count();
 
+        JobServiceCallback callback = new JobServiceCallback().expectJobFinished(mSpyService);
         mSpyService.onStartJob(mock(JobParameters.class));
 
-        Thread.sleep(THREAD_SLEEP.toMillis());
+        callback.assertJobFinished();
         verify(mSpyService).jobFinished(any(), eq(false));
 
         // Verify cache directory is empty after deletion job.
@@ -320,9 +322,10 @@ public class DeleteExpiredJobServiceTest {
         createTempFile("metadata", ".ckp");
         assertThat(mContext.getCacheDir().listFiles()).isNotEmpty();
 
+        JobServiceCallback callback = new JobServiceCallback().expectJobFinished(mSpyService);
         mSpyService.onStartJob(mock(JobParameters.class));
 
-        Thread.sleep(THREAD_SLEEP.toMillis());
+        callback.assertJobFinished();
         verify(mSpyService).jobFinished(any(), eq(false));
 
         // Verify cache directory is empty after deletion job.
