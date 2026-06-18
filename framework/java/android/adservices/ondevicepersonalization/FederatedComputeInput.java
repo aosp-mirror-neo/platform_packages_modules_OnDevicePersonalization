@@ -37,7 +37,6 @@ import com.android.ondevicepersonalization.internal.util.DataClass;
 @FlaggedApi(Flags.FLAG_ODP_DEPRECIATION_ENABLED)
 @DataClass(genBuilder = true, genEqualsHashCode = true)
 public final class FederatedComputeInput {
-    // TODO(b/300461799): add federated compute server document.
     /**
      * Population refers to a collection of devices that specific task groups can run on. It should
      * match task plan configured at remote federated compute server.
