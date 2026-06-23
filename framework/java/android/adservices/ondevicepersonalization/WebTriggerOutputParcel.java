@@ -146,7 +146,8 @@ public final class WebTriggerOutputParcel implements Parcelable {
         byte flg = in.readByte();
         RequestLogRecord requestLogRecord = (flg & 0x1) == 0 ? null : (RequestLogRecord) in.readTypedObject(RequestLogRecord.CREATOR);
         List<EventLogRecord> eventLogRecords = new java.util.ArrayList<>();
-        in.readParcelableList(eventLogRecords, EventLogRecord.class.getClassLoader());
+        in.readParcelableList(
+                eventLogRecords, EventLogRecord.class.getClassLoader(), EventLogRecord.class);
 
         this.mRequestLogRecord = requestLogRecord;
         this.mEventLogRecords = eventLogRecords;

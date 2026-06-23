@@ -81,7 +81,9 @@ public abstract class PluginInfoInternal implements Parcelable {
                     builder.setPluginCodeList(
                             ImmutableList.copyOf(
                                     source.readParcelableList(
-                                            pluginCodeList, PluginCode.class.getClassLoader())));
+                                            pluginCodeList,
+                                            PluginCode.class.getClassLoader(),
+                                            PluginCode.class)));
                     String entryPointClassName = Objects.requireNonNull(source.readString());
                     builder.setEntryPointClassName(entryPointClassName);
                     return builder.build();

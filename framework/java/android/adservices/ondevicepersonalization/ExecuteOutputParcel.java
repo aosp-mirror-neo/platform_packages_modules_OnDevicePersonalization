@@ -237,7 +237,8 @@ public final class ExecuteOutputParcel implements Parcelable {
         RequestLogRecord requestLogRecord = (flg & 0x1) == 0 ? null : (RequestLogRecord) in.readTypedObject(RequestLogRecord.CREATOR);
         RenderingConfig renderingConfig = (flg & 0x2) == 0 ? null : (RenderingConfig) in.readTypedObject(RenderingConfig.CREATOR);
         List<EventLogRecord> eventLogRecords = new java.util.ArrayList<>();
-        in.readParcelableList(eventLogRecords, EventLogRecord.class.getClassLoader());
+        in.readParcelableList(
+                eventLogRecords, EventLogRecord.class.getClassLoader(), EventLogRecord.class);
         byte[] outputData = in.createByteArray();
         int bestValue = in.readInt();
 
