@@ -190,7 +190,7 @@ public final class RequestLogRecord implements Parcelable {
         // static FieldType unparcelFieldName(Parcel in) { ... }
 
         List<ContentValues> rows = new java.util.ArrayList<>();
-        in.readParcelableList(rows, ContentValues.class.getClassLoader());
+        in.readParcelableList(rows, ContentValues.class.getClassLoader(), ContentValues.class);
         long requestId = in.readLong();
         long timeMillis = in.readLong();
 
