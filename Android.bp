@@ -98,8 +98,8 @@ java_genrule {
     host_supported: true,
     srcs: ["src/**/*.fbs"],
     out: ["ondevicepersonalization-fbs.srcjar"],
-    cmd: "$(location flatc) -o $(genDir) --java $(in) " +
-        "&& $(location soong_zip) -o $(out) -C $(genDir) -D $(genDir)",
+    cmd: "$(location flatc) -o $(genDir)/odp_tmp --java $(in) " +
+        "&& $(location soong_zip) -o $(out) -C $(genDir)/odp_tmp -D $(genDir)/odp_tmp",
 }
 
 android_app {
