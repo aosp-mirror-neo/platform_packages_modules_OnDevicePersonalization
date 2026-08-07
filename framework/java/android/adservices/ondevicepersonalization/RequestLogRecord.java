@@ -30,7 +30,6 @@ import java.time.Instant;
 import java.util.Collections;
 import java.util.List;
 
-// TODO(b/289102463): Add a link to the public doc for the REQUESTS table when available.
 /**
  * Contains data that will be written to the REQUESTS table at the end of a call to
  * {@link IsolatedWorker#onExecute(ExecuteInput, android.os.OutcomeReceiver)}.
