@@ -31,8 +31,13 @@ android_test {
         "platform-test-rules",
     ],
     data: [
-        ":perfetto_artifacts"
+        ":OdpClient",
+        ":OdpSampleNetwork",
+        ":OdpTargetingApp1",
+        ":OdpTargetingApp2",
+        ":perfetto_artifacts",
     ],
+    test_config: "OnDevicePersonalizationPerfScenariosTests.xml",
     min_sdk_version: "Tiramisu",
     test_suites: [
         "device-tests",
@@ -59,8 +64,10 @@ android_test {
         "platform-test-rules",
     ],
     data: [
-        ":perfetto_artifacts"
+        ":OdpClient",
+        ":perfetto_artifacts",
     ],
+    test_config: "FederatedComputePerfScenariosTests.xml",
     min_sdk_version: "Tiramisu",
     test_suites: [
         "device-tests",
